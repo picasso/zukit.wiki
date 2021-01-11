@@ -1,5 +1,5 @@
 # Basics
-* [[Getting Started|Basics-Getting-Started]]
+* [[Getting Started|_Getting-Started]]
 * [[Options|Basics-Options]]
 * [[Actions|Basics-Actions]]
 * [[Scripts & Styles|Basics-Scripts-and-Styles]]
@@ -32,15 +32,13 @@
 
 
 # Helpers
-* [[Tables|Helpers-Tables]]
 * [[Compatibility Check|Helpers-Compatibility-Check]]
 * [[Snippets|Helpers-Snippets]]
-
+* [[Tables|Helpers-Tables]]
 
 
 
 # Related Projects
 
-+ [Zu Contact](https://github.com/picasso/zu-contact)
-
-+ [Zu Media](https://github.com/picasso/zumedia)
+* [Zu Contact](https://github.com/picasso/zu-contact)
+* [Zu Media](https://github.com/picasso/zumedia)
