@@ -1,6 +1,6 @@
 # Basics
 * [[Getting Started|Getting-Started]]
-* [[Options|Basics-Options]]
+* [[Options|{Basics}-Options]]
 * [[Actions|Basics-Actions]]
 * [[Scripts & Styles|Basics-Scripts-and-Styles]]
 * [[Ajax|Basics-Ajax]]
