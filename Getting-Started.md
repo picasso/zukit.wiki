@@ -36,7 +36,7 @@ myplugin(__FILE__);
 
 - If you need to do something in the class constructor, you should override the `construct_more` method.
 
-> &#x1F645; __Attention!__ You cannot use the functions for working with `options` (see the [[Options|Basics-Options]] section) in this method, since the `options` there are not yet synchronized with the class methods:
+> &#x1F645; __Attention!__ You cannot use the functions for working with `options` (see the [[Options|{Basics}-Options]] section) in this method, since the `options` there are not yet synchronized with the class methods:
 
 ```php
 protected function construct_more() {
