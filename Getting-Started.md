@@ -36,7 +36,7 @@ myplugin(__FILE__);
 
 - If you need to do something in the class constructor, you should override the `construct_more` method.
 
-> &#x1F645; __Attention!__ You cannot use the functions for working with `options` (see the "Options" section) in this method, since the `options` there are not yet synchronized with the class methods:
+> &#x1F645; __Attention!__ You cannot use the functions for working with `options` (see the [[Options|Basics-Options]] section) in this method, since the `options` there are not yet synchronized with the class methods:
 
 ```php
 protected function construct_more() {
@@ -59,7 +59,7 @@ protected function config() {
         'prefix'    => 'myplugin',
         // set true if 'Zukit' script & CSS should be loaded
         'zukit'     => true,         
-        // default values for plugin options
+        // default values for plugin/theme options
         'options'   => [
             'option1'   => true,
             'option2'   => false,

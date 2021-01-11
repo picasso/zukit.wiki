@@ -1,5 +1,5 @@
 # Basics
-* [[Getting Started|_Getting-Started]]
+* [[Getting Started|Getting-Started]]
 * [[Options|Basics-Options]]
 * [[Actions|Basics-Actions]]
 * [[Scripts & Styles|Basics-Scripts-and-Styles]]
@@ -13,7 +13,7 @@
 * [[Helpers|Addons-Helpers]]
 
 
-# Options Page With Gutenberg
+# Options Page
 * [[Options Page|Options-Page]]
 * [[Edit Params|Options-Edit-Params]]
 * [[Appearance|Options-Appearance]]
