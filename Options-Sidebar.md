@@ -1,0 +1,71 @@
+## Sidebar info
+
+The "__Plugin info__" section displays information about the plugin version and its author. Additional information can be added there. To do this, you need to override the `extend_info` method in which to return an array, each element of the array describes a information string: `label` and `value`. If you also specify the `depends` key, then when you change the value of this option, additional information will be re-requested from the server via AJAX (this is needed when some information depends on the options configuration). Can use path as key for the `depends` array. Also, if value is `null`, then the information string will be skipped when displayed:
+```php
+protected function extend_info() {
+    return [
+        'images'		=> [
+                'label'		=> __('Images', 'myplugin'),
+                'value'		=> count($this->get_attachments()),
+        ],
+        'galleries' 	=> empty($this->galleries) ? null : [
+                'label'		=> __('Galleries', 'myplugin'),
+                'value'		=> count($this->galleries),
+        ],
+        'memory'		=> [
+                'label'		=> __('Cached Data', 'myplugin'),
+                'value'		=> $this->get_cached_memory(),
+                'depends' 	=> ['galleries', 'disable_cache'],
+        ],
+    ];
+}
+```
+
+## Sidebar actions
+
+You can define some actions that will be executed from the `options` page via AJAX. To do this, you need to override the `js_data` method in which to return an array describing the actions that should be displayed in the sidebar. The `depends` key determines as usual whether the button is shown or not, depending on the value of the given option. If you specify the option name with an exclamation mark at the beginning (`!option`), the button will be displayed when option value is `false` and will be hidden if `true`. If `depends` is `false` then the button will not be displayed:
+```php
+protected function js_data($is_frontend) {
+    return  $is_frontend ? [] : [
+        'actions' 		=> [
+            [
+                'label'		=> __('Update Galleries', 'myplugin'),
+                'value'		=> 'myplugin_update_galleries',
+                'icon'		=> 'admin-customizer',
+                'color'		=> 'gold',
+                'help'		=> __('Galleries will be updated for all images', 'myplugin'),
+            ],
+            [
+                'label'		=> __('Convert Galleries', 'myplugin'),
+                'value'		=> 'myplugin_convert_galleries',
+                'color'		=> 'green',
+                'depends'	=> $this->is_convertible() ? 'galleries' : false,
+            ],
+            [
+                'label'		=> __('Clean All Cached Data', 'myplugin'),
+                'value'		=> 'myplugin_reset_cached',
+                'icon'		=> 'dismiss',
+                'color'		=> 'magenta',
+                'help'		=> __('Clear all cached data referenced to galleries', 'myplugin'),
+                'depends'	=> '!disable_cache',
+            ],
+        ],
+    ];
+}
+```
+
+You must also define the response to AJAX requests for these actions. This is done by overriding the `ajax_more` method. You need to check the `$action` (action name) and perform the necessary actions. If this given `$action` is not processed, then `null` must be returned from this method. To form data for the response from the action, you can use the helper method `create_notice`:
+```php
+public function ajax_more($action, $value) {
+    if($action === 'myplugin_reset_cached') return $this->reset_cached();
+    else if($action === 'myplugin_convert_galleries') return $this->convert_galleries();
+    else if($action === 'myplugin_update_galleries') return $this->update();
+    else return null;
+}
+
+public function reset_cached() {
+    $this->delete_cached('attachments');
+    $this->delete_cached('galleries');
+    return $this->create_notice('success', __('All cached data were cleared.', 'myplugin'));
+}
+```
