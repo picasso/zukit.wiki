@@ -1,5 +1,6 @@
 # Basics
 * [[Getting Started|Getting-Started]]
+* [[Configuration|[Basics]-Config]]
 * [[Options|[Basics]-Options]]
 * [[Actions|[Basics]-Actions]]
 * [[Scripts & Styles|[Basics]-Scripts-and-Styles]]
