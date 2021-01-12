@@ -1,6 +1,6 @@
 ## Translations
 
-__Zukit__ supports loading translations for both PHP files (in `.MO` format) and JS files (in `.JSON` format). To do this, you need to add parameters to the `config` method.
+__Zukit__ supports loading translations for both PHP files (in `.MO` format) and JS files (in `.JSON` format). To do this, you need to add parameters to [[ your configuration|[Basics]-Config]].
 
 If the `domain` key is given, then its value will be used as the `Text Domain`. If the `domain` key is not found in the configuration, then __Zukit__ will use `prefix` as domain. The `path` key must point to the directory containing the translation files. If the `path` key is not found in the configuration, then translations won't be loaded:
 
@@ -10,8 +10,10 @@ protected function config() {
         // other config options...         
 
         // translations
-		'path'    => 'lang',
-		'domain'  => 'myplugin',    
+        'translations'  => [
+            'path'    => 'lang',
+            'domain'  => 'myplugin',
+        ],    
     ];
 }
 ```

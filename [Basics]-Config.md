@@ -50,11 +50,11 @@ If some key is missing in your configuration, then it will be taken from the def
 
         // admin settings
         'admin'         => [
-            'hook' 			=>	'options-general.php',
-			'title' 		=>	'<Plugin/Theme Name> Options',
-			'menu' 			=>	'<Plugin/Theme Name>',
-			'permissions' 	=>	'manage_options',
-			'slug' 			=>	'<prefix>-settings',            
+            'hook'          =>	'options-general.php',
+            'title'         =>	'<Plugin/Theme Name> Options',
+            'menu'          =>	'<Plugin/Theme Name>',
+            'permissions'   =>	'manage_options',
+            'slug'          =>	'<prefix>-settings',            
         ],
 
         // appearance
@@ -66,7 +66,7 @@ If some key is missing in your configuration, then it will be taken from the def
         // translations
         'translations'  => [
             'path'          => '<Plugin/Theme DomainPath>',
-			'domain'		=> '<Plugin/Theme TextDomain>' ?? '<prefix>',
+            'domain'        => '<Plugin/Theme TextDomain>' ?? '<prefix>',
         ],
 
         // REST API & Ajax
