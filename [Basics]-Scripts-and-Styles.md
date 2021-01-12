@@ -1,6 +1,13 @@
-## Scripts & Styles
+## Plugin/Theme Scripts & Styles
 
-- To load JS scripts, you need to override the `should_load_js` method in which to return true if the script should be loaded (if the script is not needed, then overriding the method is not required). The method has two arguments: `$is_frontend` and `$hook`. The script file name will be generated automatically based on the `prefix` (see above). For the script loaded to the front-end it will be the file `js/<prefix>.min.js`, and for the admin pages it will be the file `admin/js/<prefix>.min.js`. If the admin script contains only options page management, then it is better to limit its loading only to this page using the helper method `ends_with_slug` (see example).
+The plugin/theme can load the main JS script and CSS style for the frontend and also the JS script and CSS style for the backend (__admin__ in WordPress terminology). In addition, other additional scripts and styles can be loaded depending (or certainly) on some conditions. By default, neither scripts nor styles are loaded (*i.e. without overriding any of the methods described below, the plugin/theme will not load anything*).
+
+> &#x2757; All information about the default script and style file names, as well as the folder structure is described in the [[Naming Conventions|[Misc]-Naming]].
+
+### Scripts
+
+To load JS scripts, you need to override the `should_load_js` method in which to return __true__ if the script should be loaded (if the script is not needed, then overriding the method is not required). The method has two arguments: `$is_frontend` and `$hook`. The script file name will be generated automatically based on the `prefix` (see [[configuration|[Basics]-Config]]). For the script loaded to the front-end it will be the file `js/<prefix>.min.js`, and for the admin pages it will be the file `admin/js/<prefix>.min.js`. If the admin script contains only the [[Settings Page|[Settings]-Page]] management, then it is better to limit its loading only to this page using the helper method `ends_with_slug` (see example).
+
 ```php
 // for front-end and admin scripts
 protected function should_load_js($is_frontend, $hook) {
@@ -13,69 +20,14 @@ protected function should_load_js($is_frontend, $hook) {
 }
 ```
 
-- To load styles, you need to override the `should_load_css` method. The arguments and logic are the same as with scripts. For styles loaded on the front-end it will be the file `css/<prefix>.css`, and for the admin pages it will be the file `admin/css/<prefix>.css`.
+### Styles
 
-- All other script loading parameters can be set by overriding the `js_params` methods for the script or `css_params` for the styles. If the array does not contain a key or the key value is *null*, then the default value will be used. By default, an array of dependencies is empty for front-end and `['zukit']` for admin script and styles. With parameters, you can also specify `defer` and `async` attributes for the script if needed. Examples of setting parameters for scripts and styles:
+To load styles, you need to override the `should_load_css` method. The arguments and logic are the same as with scripts. For styles loaded on the front-end it will be the file `css/<prefix>.css`, and for the admin pages it will be the file `admin/css/<prefix>.css`.
 
-```php
-// redefine dependencies for scripts and 'in-footer' param
-protected function js_params($is_frontend) {
-    return [
-        'deps'	     => $is_frontend ? ['jquery'] : null,
-        'bottom'     => $is_frontend ? true : false,
-    ];
-}
+### Enqueue more
 
-// params to enqueue Google reCAPTCHA script
-private function enqueue_recaptcha() {
-	$absolute_path = 'https://www.google.com/recaptcha/api.js?hl='.get_locale();
-	$this->enqueue_script($absolute_path, [
-		'handle'        => 'recaptcha2',
-		'bottom'        => false,
-		'absolute'		=> true,
-		'async'         => true,
-		'defer'         => true,
-	]);
-}
+If you need to load more than one file for script and styles, then you need to override the `enqueue_more` method. It also has two arguments: `$is_frontend` and `$ hook`. For convenience, you can use the helper methods `sprintf_dir` and `sprintf_uri`, which work similarly to the `sprintf` function, but add plugin directory or *uri* to the beginning of the generated line, respectively. Also there are helper methods `enqueue_style` and `enqueue_script` for adding files on front-end pages and `admin_enqueue_style` and `admin_enqueue_script` for adding files on admin pages. All of these methods have the same set of arguments: $file and $params. More details about script and styles enqueue parameters are described in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]].
 
-// redefine dependencies for styles and handle
-protected function css_params($is_frontend) {
-    return [
-        'deps'	    => $is_frontend ? [] : ['wp-edit-post', 'wp-editor-font'],
-        'handle'    => $is_frontend ? 'my-gallery' : null,
-    ];    
-}
-```
-
-- By default, a JSON object is created for a JS script, accessible from the script by a variable named `<prefix>_jsdata`. You also could rename the variable which will be available in javascript via `jsdata_name` key (see example). For the options page in admin mode, the variable name will be `<prefix>_settings`. And although this can also be renamed, it is highly discouraged in order to keep the default data set necessary for __Zukit__ to work. If additional JS data is required, then you need to override the `js_data` method. Usually changing the default data set is required if you want to display additional AJAX actions on the plugin/theme settings page.
-```php
-protected function js_data($is_frontend) {
-    return  $is_frontend ? [
-        'jsdata_name'	=> 'myplugin_data',
-        'important_id'  => $very_important_id,
-    ] : [
-        'actions'   => [
-            [
-                'label'		=> __('My Action 1', 'myplugin'),
-                'value'		=> 'myplugin_action_one',
-                'icon'		=> 'update',
-                'color'		=> 'green',
-                'help'		=> 'Do something special or something else...',
-            ],
-            [
-                'label'		=> __('My Action 2', 'myplugin'),
-                'value'		=> 'myplugin_action_two',
-                'icon'		=> 'admin-customizer',
-                'color'		=> 'gold',
-                // the button will be visible only if "option2" is 'true'
-                'depends'	=> 'option2',
-            ],
-        ],
-    ];
-}
-```
-
-- If you need to load more than one file for script and styles, then you need to override the `enqueue_more` method. It also has two arguments: `$is_frontend` and `$ hook`. For convenience, you can use the helper methods `sprintf_dir` and `sprintf_uri`, which work similarly to the `sprintf` function, but add plugin directory or *uri* to the beginning of the generated line, respectively. Also there are helper methods `enqueue_style` and `enqueue_script` for adding files on front-end pages and `admin_enqueue_style` and `admin_enqueue_script` for adding files on admin pages:
 ```php
 protected function enqueue_more($is_frontend, $hook) {
     if($is_frontend) {
@@ -115,7 +67,75 @@ protected function enqueue_more($is_frontend, $hook) {
 }
 ```
 
-- If you __only__ need to __register__ the script so that later it will be enqueued, depending on some conditions (for example, when calling the shortcode on the page), then you need to set the `register_only` key to *true*. And then, when the condition is met, call the `enqueue_only` method. This method has two arguments: `$is_style` and `$handle`. The first one defines what will be enqueue - script or style. If `$handle` is *null* or omitted then it will be generated based on the `prefix`. If call the `enqueue_only` method without arguments, both the script and the style with handles based on `prefix` will be enqueued. Some examples:
+### Main script & styles enqueue parameters
+
+Enqueue parameters for the main script & styles can be set by overriding the `js_params` methods for the script or `css_params` for the styles. If the array does not contain a key or the key value is *null*, then the default value will be used. By default, an array of dependencies is empty for front-end and `['zukit']` for admin script and styles. With parameters, you can also specify `defer` and `async` attributes for the script if needed. Examples of setting parameters for scripts and styles:
+
+```php
+// redefine dependencies for scripts and 'in-footer' param
+protected function js_params($is_frontend) {
+    return [
+        'deps'	     => $is_frontend ? ['jquery'] : null,
+        'bottom'     => $is_frontend ? true : false,
+    ];
+}
+
+// params to enqueue Google reCAPTCHA script
+private function enqueue_recaptcha() {
+	$absolute_path = 'https://www.google.com/recaptcha/api.js?hl='.get_locale();
+	$this->enqueue_script($absolute_path, [
+		'handle'        => 'recaptcha2',
+		'bottom'        => false,
+		'absolute'		=> true,
+		'async'         => true,
+		'defer'         => true,
+	]);
+}
+
+// redefine dependencies for styles and handle
+protected function css_params($is_frontend) {
+    return [
+        'deps'	    => $is_frontend ? [] : ['wp-edit-post', 'wp-editor-font'],
+        'handle'    => $is_frontend ? 'my-gallery' : null,
+    ];    
+}
+```
+
+### JSON data for the script
+
+By default, a JSON object is created for a JS script, accessible from the script by a variable named `<prefix>_jsdata`. You also could rename the variable which will be available in javascript via `jsdata_name` key (see example). For the [[Settings Page|[Settings]-Page]] in admin mode, the variable name will be `<prefix>_settings`. And although this can also be renamed, it is highly discouraged in order to keep the default data set necessary for __Zukit__ to work. If additional JS data is required, then you need to override the `js_data` method. Usually changing the default data set is required if you want to display additional AJAX actions on the plugin/theme settings page.
+
+```php
+protected function js_data($is_frontend) {
+    return  $is_frontend ? [
+        'jsdata_name'	=> 'myplugin_data',
+        'important_id'  => $very_important_id,
+    ] : [
+        'actions'   => [
+            [
+                'label'		=> __('My Action 1', 'myplugin'),
+                'value'		=> 'myplugin_action_one',
+                'icon'		=> 'update',
+                'color'		=> 'green',
+                'help'		=> 'Do something special or something else...',
+            ],
+            [
+                'label'		=> __('My Action 2', 'myplugin'),
+                'value'		=> 'myplugin_action_two',
+                'icon'		=> 'admin-customizer',
+                'color'		=> 'gold',
+                // the button will be visible only if "option2" is 'true'
+                'depends'	=> 'option2',
+            ],
+        ],
+    ];
+}
+```
+
+### Register without enqueue
+
+If you __only__ need to __register__ the script so that later it will be enqueued, depending on some conditions (for example, when calling the shortcode on the page), then you need to set the `register_only` key to __true__. And then, when the condition is met, call the `enqueue_only` method. This method has two arguments: `$is_style` and `$handle`. The first one defines what will be enqueued - script or style. If `$handle` is *null* or omitted then it will be generated based on the `prefix`. If call the `enqueue_only` method without arguments, both the script and the style with handles based on `prefix` will be enqueued. 
+
 ```php
 protected function enqueue_more($is_frontend, $hook) {
     if($is_frontend) {
