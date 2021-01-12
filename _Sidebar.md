@@ -32,10 +32,12 @@
 * [[Advanced Text Control|[Components]-Advanced-Text]]
 
 
-# Helpers
-* [[Compatibility Check|[Helpers]-Compatibility-Check]]
-* [[Snippets|[Helpers]-Snippets]]
-* [[Tables|[Helpers]-Tables]]
+# Miscellaneous
+* [[Naming Conventions|[Misc]-Naming]]
+* [[Scripts & Styles Params|[Misc]-Enqueue-Params]]
+* [[Compatibility Check|[Misc]-Compatibility-Check]]
+* [[Snippets|[Misc]-Snippets]]
+* [[Tables|[Misc]-Tables]]
 
 
 
