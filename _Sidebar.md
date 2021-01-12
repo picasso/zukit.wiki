@@ -14,14 +14,14 @@
 * [[Helpers|[Addons]-Helpers]]
 
 
-# Options Page
-* [[Options Page|[Options]-Page]]
-* [[Edit Params|[Options]-Edit-Params]]
-* [[Appearance|[Options]-Appearance]]
-* [[Sidebar|[Options]-Sidebar]]
-* [[Panels|[Options]-Panels]]
-* [[Debug|[Options]-Debug]]
-* [[Option Hooks|[Options]-Hooks]]
+# Settings Page
+* [[Settings Page|[Settings]-Page]]
+* [[Edit Params|[Settings]-Edit-Params]]
+* [[Appearance|[Settings]-Appearance]]
+* [[Sidebar|[Settings]-Sidebar]]
+* [[Panels|[Settings]-Panels]]
+* [[Debug|[Settings]-Debug]]
+* [[Option Hooks|[Settings]-Hooks]]
 
 
 # Custom Blocks

@@ -1,6 +1,7 @@
 ## Settings page for plugin/theme
 
-In order to create the `options` page for the plugin/theme, you need to create a JS script that will be loaded in the WordPress admin mode. All Gutenberg components are based on [React](https://reactjs.org), so without knowing this library it will be very difficult. But first, you can just copy the example. Even using the default parameters, you will get a page displaying your plugin/theme options and can easily change them:
+In order to create the `settings` page for the plugin/theme, you need to create a JS script that will be loaded in the WordPress admin mode. All Gutenberg components are based on [React](https://reactjs.org), so without knowing this library it will be very difficult. But first, you can just copy the example. Even using the default parameters, you will get a page displaying your plugin/theme settings and can easily change them:
+
 ```js
 // WordPress dependencies
 
@@ -63,4 +64,5 @@ renderPage('myplugin', {
     edit: EditMyplugin,
 });
 ```
-This example will work provided that the `prefix` key is defined in the `config` method as `myplugin`.
+
+This example will work provided that the `prefix` key is defined in [[your configuration|[Basics]-Config]] as `myplugin`.

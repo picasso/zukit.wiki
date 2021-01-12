@@ -1,4 +1,4 @@
-## Appearance
+## Settings Page Appearance
 
 To a certain extent, you can change the appearance of the settings page. To do this, you need to add parameters to [[ your configuration|[Basics]-Config]].
 
