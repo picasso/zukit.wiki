@@ -16,7 +16,7 @@ protected function on_deactivation() {
 
 ### Extending plugin information
 
-By default, a panel is displayed in the sidebar on the plugin/theme Settings Page, which contains the name of the plugin/theme, the current version and the name of the author with a link to its site. You can add your information to this panel. To do this, you need to override the `extend_info` method. This is described in detail in the [[Sidebar info|[Settings]-Sidebar]].
+By default, a panel is displayed in the sidebar on the plugin/theme Settings Page, which contains the name of the plugin/theme, the current version and the name of the author with a link to its site. You can add your information to this panel. To do this, you need to override the `extend_info` method. This is described in detail in the [[Sidebar info|[Settings]-Sidebar#sidebar-info]].
 
 ### Admin menu
 
