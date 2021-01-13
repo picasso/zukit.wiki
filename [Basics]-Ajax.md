@@ -17,7 +17,7 @@ The framework currently supports the following endpoints:
 
 + __action__ (POST)
 
-    Serves to perform via Ajax actions from the [[Settings Page|[Settings]-Page]]
+    Serves to perform actions from the [[Settings Page|[Settings]-Page]]
 
     Arguments: `router`(string), `key`(string)    
 ---
@@ -63,6 +63,8 @@ The framework currently supports the following endpoints:
 
 The processing of a `zudata` request can be extended by the plugin/theme. To do this, you need to override the `extend_zudata` method, which has two arguments: `$key` and `$params`. If your plugin/theme handles a request with this key, then the handler should return a __non-null__ value. The `$params` array can contain additional request parameters.
 
+The framework contains several custom hooks for getting `zudata` in JS code (see more in the [[REST API requests|[Blocks]-REST-API]]).
+
 ```php
 // return array of folders (e.g. your plugin supports folder management)
 protected function extend_zudata($key, $params) {
@@ -77,7 +79,7 @@ protected function extend_zudata($key, $params) {
 
 ### Custom REST API endpoints (simple way)
 
-Instead of creating your custom endpoints, you can use special __cuget__ and __cuset__ endpoints. To do this, you need to override the `get_custom_value` and `set_custom_value` methods (or only one of them if you do not need, for example, getting data through the REST API). Both methods receive `$request_id` as the first argument, which will allow you to identify your request - you must pass this `request_id` when accessing the endpoint from the JS code (see more in the [[REST API requests|[[Blocks]-REST-API]]). If your plugin/theme handles a request with this key, then the handler should return a __non-null__ value.
+Instead of creating your custom endpoints, you can use special __cuget__ and __cuset__ endpoints. To do this, you need to override the `get_custom_value` and `set_custom_value` methods (or only one of them if you do not need, for example, getting data through the REST API). Both methods receive `$request_id` as the first argument, which will allow you to identify your request - you must pass this `request_id` when accessing the endpoint from the JS code (see more in the [[REST API requests|[Blocks]-REST-API]]). If your plugin/theme handles a request with this key, then the handler should return a __non-null__ value.
 
 The `get_custom_value` method has the second argument `$params` - is an array which can contain additional request parameters. The `set_custom_value` method has two additional arguments (`$keys` and `$values`) that contain the keys of the values to be updated and the values themselves.
 

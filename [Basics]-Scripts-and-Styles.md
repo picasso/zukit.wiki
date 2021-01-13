@@ -2,7 +2,8 @@
 
 The plugin/theme can load the main JS script and CSS style for the frontend and also the JS script and CSS style for the backend (__admin__ in WordPress terminology). In addition, other additional scripts and styles can be loaded depending (or certainly) on some conditions. By default, neither scripts nor styles are loaded (*i.e. without overriding any of the methods described below, the plugin/theme will not load anything*).
 
-> &#x2757; All information about the default script and style file names, as well as the folder structure is described in the [[Naming Conventions|[Misc]-Naming]].
+> &#x2757; All information about the default script and style file names, as well as the folder structure is described in  
+the [[Naming Conventions|[Misc]-Naming]].
 
 ### Scripts
 
@@ -134,7 +135,7 @@ protected function js_data($is_frontend) {
 
 ### Register without enqueue
 
-If you __only__ need to __register__ the script so that later it will be enqueued, depending on some conditions (for example, when calling the shortcode on the page), then you need to set the `register_only` key to __true__. And then, when the condition is met, call the `enqueue_only` method. This method has two arguments: `$is_style` and `$handle`. The first one defines what will be enqueued - script or style. If `$handle` is *null* or omitted then it will be generated based on the `prefix`. If call the `enqueue_only` method without arguments, both the script and the style with handles based on `prefix` will be enqueued. 
+If you __only__ need to __register__ the script so that later it will be enqueued, depending on some conditions (for example, when calling the shortcode on the page), then you need to set the `register_only` key to __true__. And then, when the condition is met, call the `enqueue_only` method. This method has two arguments: `$is_style` and `$handle`. The first one defines what will be enqueued - script or style. If `$handle` is *null* or omitted then it will be generated based on the `prefix`. If call the `enqueue_only` method without arguments, both the script and the style with handles based on `prefix` will be enqueued.
 
 ```php
 protected function enqueue_more($is_frontend, $hook) {
