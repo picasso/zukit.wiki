@@ -41,12 +41,12 @@ The methods for enqueuing scripts/styles are also just bindings to plugin method
 
 ### Ajax
 
-If the add-on should respond to [[Sidebar actions|[Settings]-Sidebar#sidebar-actions]] from the Settings Page, then you need to override the `ajax` method. You need to check the `$action` (*action name*) and perform the necessary actions. If this given `$action` is not processed, then __null__ must be returned from this method. To form data for the response from the action, you can use the helper method `create_notice`.
+If the add-on should respond to [[Sidebar actions|[Settings]-Sidebar#sidebar-actions]] from the [[Settings Page|[Settings]-Page]], then you need to override the `ajax` method. You should check the `$action` (*action name*) and perform the necessary actions. If this given `$action` is not processed, then __null__ must be returned from this method. To form data for the response from the action, you can use the helper method `create_notice`.
 
 ```php
 public function ajax($action, $value) {
     if($action === 'mycolors_update') {
-        $colors_count = $this->update_all_colors();
+        $colors_count = $this->update_all_colors($value);
         $message = sprintf('%s color(s) were updated', $colors_count);
         return $this->create_notice('info', $message);
     }
@@ -56,7 +56,7 @@ public function ajax($action, $value) {
 
 ### Miscellaneous
 
-The `get` method works the same as in the plugin, with the only difference that the second argument is `$from_plugin` and if it is __true__ then the method will return the plugin configuration value and not add-on configuration.
+The `get` method works the same as in the plugin, with the only difference that the second argument is `$from_plugin` and if it is __true__ then the method will return the plugin configuration value instead of add-on configuration value.
 
 The behavior of the `prefix_it` method is also slightly different - if the `$str` argument starts with `'!'`, then the prefix will not be added.
 
