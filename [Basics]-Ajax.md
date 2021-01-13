@@ -131,4 +131,4 @@ You can use these methods as `sanitize_callback` when describing your custom end
 
 ### Ajax actions
 
-The plugin/theme can implement handling actions from the Settings Page. This is described in detail in the [[Sidebar actions|[Settings]-Sidebar]].
+The plugin/theme can implement handling actions from the Settings Page. This is described in detail in the [[Sidebar actions|[Settings]-Sidebar#sidebar-actions]].
