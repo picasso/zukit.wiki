@@ -18,7 +18,7 @@ protected function config() {
 }
 ```
 
-You can add any of your custom values to __configuration__, but just make sure that the key names do not overlap with those already existing in the framework.
+You can add any of your custom values to __configuration__, but just make sure that the key names do not overlap with those already existing in the framework (see below).
 
 ### Getting configuration value
 
@@ -40,7 +40,7 @@ If some key is missing in your configuration, then it will be taken from the def
         // will be added to all handles on frontend
         'suffix'        => 'frontend',
 
-        // set true if 'Zukit' JS & CSS for 'Options Page' should be loaded
+        // set true if 'Zukit' JS & CSS for 'Settings Page' should be loaded
         'zukit'         => false,     
 
         // default values for plugin/theme options

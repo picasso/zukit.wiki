@@ -1,6 +1,7 @@
 ## Plugin/Theme Options
 
-To work with options, it is recommended to use class methods. &#x2757; Please note that you cannot use these methods in the `construct_more` method, since the `options` there are not yet *synchronized* with the class methods.
+To work with options, it is recommended to use class methods.
+> &#x2757; Please note that you cannot use these methods in the `construct_more` method, since the `options` there are not yet *synchronized* with the class methods.
 
 - methods `options` and `update_options` are used to get __options__ and update them;
 - the `reset_options` method is used to reset __options__ to default values. On the settings page, a button is automatically created that calls this method via AJAX;

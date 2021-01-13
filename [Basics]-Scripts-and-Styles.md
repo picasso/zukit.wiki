@@ -27,7 +27,7 @@ To load styles, you need to override the `should_load_css` method. The arguments
 
 ### Enqueue more
 
-If you need to load more than one file for script and styles, then you need to override the `enqueue_more` method. It also has two arguments: `$is_frontend` and `$ hook`. For convenience, you can use the helper methods `sprintf_dir` and `sprintf_uri`, which work similarly to the `sprintf` function, but add plugin directory or *uri* to the beginning of the generated line, respectively. Also there are helper methods `enqueue_style` and `enqueue_script` for adding files on front-end pages and `admin_enqueue_style` and `admin_enqueue_script` for adding files on admin pages. All of these methods have the same set of arguments: $file and $params. More details about script and styles enqueue parameters are described in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]].
+If you need to load more than one file for script or styles, then you need to override the `enqueue_more` method. It also has two arguments: `$is_frontend` and `$hook`. For convenience, you can use the helper methods `sprintf_dir` and `sprintf_uri`, which work similarly to the `sprintf` function, but add plugin directory or *uri* to the beginning of the generated line, respectively. Also there are helper methods `enqueue_style` and `enqueue_script` for adding files on front-end pages and `admin_enqueue_style` and `admin_enqueue_script` for adding files on admin pages. All of these methods have the same set of arguments: `$file` and `$params`. More details about script and styles enqueue parameters are described in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]].
 
 ```php
 protected function enqueue_more($is_frontend, $hook) {
@@ -70,6 +70,8 @@ protected function enqueue_more($is_frontend, $hook) {
 
 ### Main script & styles enqueue parameters
 
+> &#x2757; нужно переделать на config!!! Более логично!
+
 Enqueue parameters for the main script & styles can be set by overriding the `js_params` methods for the script or `css_params` for the styles. If the array does not contain a key or the key value is *null*, then the default value will be used. By default, an array of dependencies is empty for front-end and `['zukit']` for admin script and styles. With parameters, you can also specify `defer` and `async` attributes for the script if needed. Examples of setting parameters for scripts and styles:
 
 ```php
@@ -85,11 +87,11 @@ protected function js_params($is_frontend) {
 private function enqueue_recaptcha() {
 	$absolute_path = 'https://www.google.com/recaptcha/api.js?hl='.get_locale();
 	$this->enqueue_script($absolute_path, [
-		'handle'        => 'recaptcha2',
-		'bottom'        => false,
-		'absolute'		=> true,
-		'async'         => true,
-		'defer'         => true,
+		'handle'      => 'recaptcha2',
+		'bottom'      => false,
+		'absolute'    => true,
+		'async'       => true,
+		'defer'       => true,
 	]);
 }
 
@@ -104,7 +106,7 @@ protected function css_params($is_frontend) {
 
 ### JSON data for the script
 
-By default, a JSON object is created for a JS script, accessible from the script by a variable named `<prefix>_jsdata`. You also could rename the variable which will be available in javascript via `jsdata_name` key (see example). For the [[Settings Page|[Settings]-Page]] in admin mode, the variable name will be `<prefix>_settings`. And although this can also be renamed, it is highly discouraged in order to keep the default data set necessary for __Zukit__ to work. If additional JS data is required, then you need to override the `js_data` method. Usually changing the default data set is required if you want to display additional AJAX actions on the plugin/theme settings page.
+By default, a JSON object is created for a JS script, accessible from the script by a variable named `'<prefix>_jsdata'`. You also could rename the variable which will be available in javascript via `jsdata_name` key (see example). For the [[Settings Page|[Settings]-Page]], the variable name will be `<prefix>_settings`. And although this can also be renamed, it is highly discouraged in order to keep the default data set necessary for the framework to work. If additional JS data is required, then you need to override the `js_data` method. Usually changing the default data set is required if you want to display additional [[AJAX actions|[Settings]-Sidebar#sidebar-actions]] on the plugin/theme settings page.
 
 ```php
 protected function js_data($is_frontend) {
@@ -135,7 +137,7 @@ protected function js_data($is_frontend) {
 
 ### Register without enqueue
 
-If you __only__ need to __register__ the script so that later it will be enqueued, depending on some conditions (for example, when calling the shortcode on the page), then you need to set the `register_only` key to __true__. And then, when the condition is met, call the `enqueue_only` method. This method has two arguments: `$is_style` and `$handle`. The first one defines what will be enqueued - script or style. If `$handle` is *null* or omitted then it will be generated based on the `prefix`. If call the `enqueue_only` method without arguments, both the script and the style with handles based on `prefix` will be enqueued.
+If you __only__ need to __register__ the script so that later it will be enqueued, depending on some conditions (for example, when calling the shortcode on the page), then you need to set the `register_only` key to __true__. And after, when the condition is met, call the `enqueue_only` method. This method has two arguments: `$is_style` and `$handle`. The first one defines what will be enqueued - script or style. If `$handle` is *null* or omitted then it will be generated based on the `prefix`. If call the `enqueue_only` method without arguments, both the script and the style with handles based on `prefix` will be enqueued.
 
 ```php
 protected function enqueue_more($is_frontend, $hook) {

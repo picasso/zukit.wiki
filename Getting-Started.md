@@ -1,12 +1,12 @@
 ## Getting Started
 
-After you [[have added|Home]] __Zukit__ in your project folder you can start using it.
+After you [[have added|Home]] the __Zukit__ framework in your project folder you can start using it.
 
 There are three simple steps involved in doing so:
 
 1. Create a new class for your plugin/theme.
-2. Init class instance with path.
-3. Provide plugin/theme configuration.
+2. Init class instance with the plugin/theme path.
+3. Provide the plugin/theme configuration.
 
 ### Create a new class inheriting the class `zukit_Plugin`
 ```php
@@ -44,7 +44,7 @@ myplugin(__FILE__);
 
 If you need to do something in the class constructor, you should override the `construct_more` method.
 
-> &#x1F645; __Attention!__ You cannot use the functions for working with `options` (see the [[Options|[Basics]-Options]] section) in this method, since the `options` there are not yet synchronized with the class methods:
+> &#x1F645; __Attention!__ You cannot use the functions for working with `options` (see the [[Options|[Basics]-Options]] section) in `construct_more` method, since the `options` there are not yet synchronized with the class methods:
 
 ```php
 protected function construct_more() {

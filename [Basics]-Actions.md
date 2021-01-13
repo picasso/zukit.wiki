@@ -25,4 +25,4 @@ It is also possible to override methods for loading scripts that are bound to th
 
 ### Translations
 
-Usually translations are loaded with a hook that is bound to the `after_setup_theme` event. You can set up work with translations by following the instructions from [[Translations|[Basics]-Translations]].
+Usually translations are loaded with a hook that is bound to the `after_setup_theme` event. This is done inside the framework and you can customize work with translations by following the instructions from [[Translations|[Basics]-Translations]].
