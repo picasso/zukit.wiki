@@ -25,20 +25,20 @@
 
 
 # Custom Blocks
-* [[Basics|[Blocks]-Basics]]
-* [[REST API requests|[Blocks]-REST-API]]
+* [[!Basics|[Blocks]-Basics]]
+* [[!REST API requests|[Blocks]-REST-API]]
 
 
 # Components
-* [[Advanced Text Control|[Components]-Advanced-Text]]
+* [[!Advanced Text Control|[Components]-Advanced-Text]]
 
 
 # Miscellaneous
-* [[Naming Conventions|[Misc]-Naming]]
-* [[Scripts & Styles Params|[Misc]-Enqueue-Params]]
+* [[!Naming Conventions|[Misc]-Naming]]
+* [[!Scripts & Styles Params|[Misc]-Enqueue-Params]]
 * [[Compatibility Check|[Misc]-Compatibility-Check]]
 * [[Snippets|[Misc]-Snippets]]
-* [[Tables|[Misc]-Tables]]
+* [[!Tables|[Misc]-Tables]]
 
 
 
