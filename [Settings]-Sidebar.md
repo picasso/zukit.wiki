@@ -24,6 +24,7 @@ protected function extend_info() {
 ## Sidebar actions
 
 You can define some actions that will be executed from the `options` page via AJAX. To do this, you need to override the `js_data` method in which to return an array describing the actions that should be displayed in the sidebar. The `depends` key determines as usual whether the button is shown or not, depending on the value of the given option. If you specify the option name with an exclamation mark at the beginning (`!option`), the button will be displayed when option value is `false` and will be hidden if `true`. If `depends` is `false` then the button will not be displayed:
+
 ```php
 protected function js_data($is_frontend) {
     return  $is_frontend ? [] : [
@@ -55,6 +56,7 @@ protected function js_data($is_frontend) {
 ```
 
 You must also define the response to AJAX requests for these actions. This is done by overriding the `ajax_more` method. You need to check the `$action` (action name) and perform the necessary actions. If this given `$action` is not processed, then `null` must be returned from this method. To form data for the response from the action, you can use the helper method `create_notice`:
+
 ```php
 public function ajax_more($action, $value) {
     if($action === 'myplugin_reset_cached') return $this->reset_cached();
