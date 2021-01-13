@@ -35,7 +35,7 @@ class my_Plugin extends zukit_Plugin {
         if($this->is_option('admin_colors')) {
             // create instance of 'my_AdminColors' class and register add-on
             $this->register_addon(new my_AdminColors());
-		}
+        }
     }
 }
 ```
@@ -55,16 +55,16 @@ protected function construct_more() {
 
 ### Add-on scripts & styles
 
-If the add-on requires scripts or styles to work, then you need to override the `enqueue` or `admin_enqueue` method depending on where the scripts and styles are needed, respectively (front-end or admin pages). These methods receive a `$hook` argument and you can check if the scripts need to be loaded. You can use standard WordPress functions for enqueue scripts/styles, but you can use the same helpers that exist for the plugin (see more in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]]).
+If the add-on requires scripts or styles to work, then you need to override the `enqueue` or `admin_enqueue` method depending on where the scripts and styles are needed, respectively (front-end or admin pages). The admin methods receive a `$hook` argument and you can check if the scripts need to be loaded. You can use standard WordPress functions for enqueue scripts/styles, but you can use the same helpers that exist for the plugin (see more in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]]).
 
 ```php
 public function admin_enqueue($hook) {
     if(in_array($hook, ['upload.php', 'post.php', 'post-new.php'])) {
 
         $this->admin_enqueue_script('colors', [
-            'data'		=> $this->collect_script_data(),
-            'bottom'	=> false,
-            'deps'		=> [
+            'data'      => $this->collect_script_data(),
+            'bottom'    => false,
+            'deps'      => [
                 'plupload',
                 'lodash',
                 'jquery-ui-draggable',
@@ -78,7 +78,7 @@ public function admin_enqueue($hook) {
 }
 ```
 
-Note that the plugin/theme `prefix` will be automatically added to the filename (which is passed as the first argument for all scripts/styles methods). So if you call a method with argument `'colors'` and your plugin prefix is `'myplugin'`, then the framework will try to load the file `'myplugin-colors'`. If you want to change this behavior, then pass the `'add_prefix'` set to __false__ as one of the params.
+&#x2757; Please note that the plugin/theme `prefix` will be automatically added to the filename (which is passed as the first argument for all scripts/styles methods). So if you call a method with argument `'colors'` and your plugin prefix is `'myplugin'`, then the framework will try to load the file `'myplugin-colors'`. If you want to change this behavior, then pass the `'add_prefix'` set to __false__ as one of the params.
 
 > &#x2757; нужно избавиться от $hook на front-end!!! Это не правильно, там $hook не доступен и не имеет смысла!
 ```php
