@@ -1,3 +1,67 @@
 ## Addons Helpers
 
-> &#x2757; Description required
+Most of the methods that the add-on class contains are just a binding to plugin methods, they just pass parameters to similar plugin functions:
+
++ sprintf_dir(`...$params`)
++ sprintf_uri(`...$params`)
++ ajax_error(`$error, $params = null`)
++ check_error(`$error, $ajax = false, &$report = null`)
++ ajax_nonce(`$create = false`)
++ ajax_send(`$result`)
++ create_notice(`$status, $message, $actions = []`)
++ log_error(`$error, $context = null`)
++ snippets(`...$params`)
+
+### Actions
+
+Your add-on does not need to add action to the `init` and `admin_init` events - you just need to override the methods with such names and perform the necessary initializations in them. The `clean` method will be called when the plugin's `clean_addons` method is called.
+
++ init()
++ admin_init()
++ clean()
+
+### Options
+
+To work with the add-on options, it is recommended to use your add-on class methods. These methods allow you to get, set and delete options and the methods themselves take care of updating plugin options as needed. Using the `is_plugin_option` method, you can check the option value of the plugin that owns this add-on.
+
++ get_option(`$key, $default = ''`)
++ is_option(`$key, $check_value = true`)
++ set_option(`$key, $value, $rewrite_array = false`)
++ del_option(`$key`)
++ is_plugin_option(`$key, $check_value = true`)
+
+### Scripts and styles
+
+The methods for enqueuing scripts/styles are also just bindings to plugin methods, but they automatically add the plugin/theme `prefix` to the filename passed in. To avoid this behavior, simply pass the `'add_prefix'` set to __false__ as one of the params.
+
++ enqueue_style(`$file, $params = []`)
++ enqueue_script(`$file, $params = []`)
++ admin_enqueue_style(`$file, $params = []`)
++ admin_enqueue_script(`$file, $params = []`)
+
+### Ajax
+
+If the add-on should respond to [[Sidebar actions|[Settings]-Sidebar#sidebar-actions]] from the Settings Page, then you need to override the `ajax` method. You need to check the `$action` (*action name*) and perform the necessary actions. If this given `$action` is not processed, then __null__ must be returned from this method. To form data for the response from the action, you can use the helper method `create_notice`.
+
+```php
+public function ajax($action, $value) {
+    if($action === 'mycolors_update') {
+        $colors_count = $this->update_all_colors();
+        $message = sprintf('%s color(s) were updated', $colors_count);
+        return $this->create_notice('info', $message);
+    }
+    return null;
+}
+```
+
+### Miscellaneous
+
+The `get` method works the same as in the plugin, with the only difference that the second argument is `$from_plugin` and if it is __true__ then the method will return the plugin configuration value and not add-on configuration.
+
+The behavior of the `prefix_it` method is also slightly different - if the `$str` argument starts with `'!'`, then the prefix will not be added.
+
+The `call` method is common interface to plugin methods with availability check (only public functions can be called with this helper).
+
++ get(`$key, $from_plugin = false, $default_value = null`)
++ prefix_it(`$str, $divider = '-'`)
++ call(`$func, ...$params`)
