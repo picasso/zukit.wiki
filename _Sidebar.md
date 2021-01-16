@@ -16,7 +16,7 @@
 
 # Settings Page
 * [[Settings Page|[Settings]-Page]]
-* [[Edit Params|[Settings]-Edit-Params]]
+* [[Edit Settings Component|[Settings]-Edit-Component]
 * [[Appearance|[Settings]-Appearance]]
 * [[Sidebar|[Settings]-Sidebar]]
 * [[Panels|[Settings]-Panels]]

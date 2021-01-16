@@ -1,6 +1,6 @@
 ## Settings page for plugin/theme
 
-In order to create the `settings` page for the plugin/theme, you need to create a JS script that will be loaded in the WordPress admin mode. All Gutenberg components are based on [React](https://reactjs.org), so without knowing this library it will be very difficult. But first, you can just copy the example. Even using the default parameters, you will get a page displaying your plugin/theme settings and can easily change them:
+In order to create the Settings Page for the plugin/theme, you need to create a JS script that will be loaded in the WordPress admin mode. All Gutenberg components are based on [React](https://reactjs.org), so without knowing this library it will be very difficult. But first, you can just copy the example. Even using the default parameters, you will get a page displaying your plugin/theme settings and can easily change them:
 
 ```js
 // WordPress dependencies
@@ -46,22 +46,22 @@ const selectData = {
 	defaultValue: 'normal',
 }
 
-const EditMyplugin = ({
+const EditMySettings = ({
 		title,
 		options,
 		updateOptions,
 }) => {
 
 	return (
-        <PanelBody title={ title }>
-            { toggleOption(optionsData, options, updateOptions) }
-            { selectOption(options[selectData.id], selectData, updateOptions) }
-        </PanelBody>
+		<PanelBody title={ title }>
+			{ toggleOption(optionsData, options, updateOptions) }
+			{ selectOption(options[selectData.id], selectData, updateOptions) }
+		</PanelBody>
 	);
 };
 
 renderPage('myplugin', {
-    edit: EditMyplugin,
+    edit: EditMySettings,
 });
 ```
 
