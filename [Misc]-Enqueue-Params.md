@@ -79,3 +79,9 @@ This attribute means that the browser will download the JavaScript in the backgr
 Parameters affecting only styles:
 
 + __media__ - the media for which this stylesheet has been defined. The same as for `wp_enqueue_style` WordPress function
+
+### Note
+
+The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `debug` property of your class is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development).
+
+&#x2757; Only if a script/style file is found in the specified folder, it will be enqueued. If the file is not found, then an error message with details will be written to the default log.
