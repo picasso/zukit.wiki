@@ -18,7 +18,9 @@ If `$file` is __null__ then the plugin `<prefix>` will be used as filename.
 
 If `$file` starts with `'http'` or `'https'` then it treated as external and is used without any modification.
 
-If the string `$file` begins with an exclamation mark (`'!'`) or `$params` has key `absolute` equal to __true__, then the following path and file name are considered *absolute* and are not modified. Otherwise, the argument `$file` is considered a filename and the full path to the plugin/theme root as well as the relative path to files of this type are appended to it, taking into account the difference for front-end and back-end (see below).
+If the string `$file` begins with an exclamation mark (`'!'`) or `$params` has key `absolute` equal to __true__, then the following path and file name are considered *absolute* and are not modified.
+
+Otherwise, the argument `$file` is considered a filename and the full path to the plugin/theme root as well as the relative path to files of this type are appended to it, taking into account the difference for front-end and back-end (see below).
 
 ### Folder structure
 
@@ -68,7 +70,7 @@ Parameters common for both scripts and styles:
 
 Parameters affecting only scripts:
 
-+ __bottom__ - whether to enqueue the script before </body> instead of in the <head>
++ __bottom__ - whether to enqueue the script before `</body>` instead of in the `<head>`
 + __data__ - an associate array, which will be passed as generic data from PHP to JavaScript. If array contains key `'jsdata_name'` then it will be used as the variable name avialable in JavaScript. Otherwise the name of the variable will be `'<prefix>_jsdata'`
 + __async__ - if is __true__, then the `async` attribute will be added to `<script>` tag.
 This attribute means that the browser will download the JavaScript in the background and continue parsing as normal without waiting. When the JavaScript is done being downloaded then the browser will immediately stop parsing and execute this script
