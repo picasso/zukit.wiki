@@ -34,25 +34,25 @@ const EditMySettings = ({
 }) => {
 
 	return (
-        <>
-            <ZukitPanel id="section1" options={ options } initialOpen={ false }>
-                <RangeControl
-                    label={ __('Tree Animation Speed, ms', 'myplugin') }
-                    value={ options.anim_speed }
-                    onChange={ value => updateOptions({ anim_speed: value }) }
-                    step={ 100 }
-                    min={ 200 }
-                    max={ 600 }
-                />
-            </ZukitPanel>
-            <ZukitPanel id="section2">
-                <ToggleControl
-                    label={ __('Something small', 'myplugin') }
-                    checked={ !!options.small }
-                    onChange={ () => updateOptions({ small: !options.small }) }
-                />
-            </ZukitPanel>
-        </>
+		<>
+		    <ZukitPanel id="section1" options={ options } initialOpen={ false }>
+		        <RangeControl
+		            label={ __('Tree Animation Speed, ms', 'myplugin') }
+		            value={ options.anim_speed }
+		            onChange={ value => updateOptions({ anim_speed: value }) }
+		            step={ 100 }
+		            min={ 200 }
+		            max={ 600 }
+		        />
+		    </ZukitPanel>
+		    <ZukitPanel id="section2">
+		        <ToggleControl
+		            label={ __('Something small', 'myplugin') }
+		            checked={ !!options.small }
+		            onChange={ () => updateOptions({ small: !options.small }) }
+		        />
+		    </ZukitPanel>
+		</>
 	);
 };
 

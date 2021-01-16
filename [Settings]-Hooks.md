@@ -37,7 +37,7 @@ const MypluginSection = ({
         });
     }, [setIcons, setUpdateHook]);
 
-	return (
+    return (
         <ZukitPanel id="icons" initialOpen={ false } onToggle={ onToggle }>
             <SelectItemControl
                 columns={ 3 }
@@ -48,7 +48,7 @@ const MypluginSection = ({
                 transformValue={ value => (<div className={ `dashicons ${value}` }></div>) }
             />
         </ZukitPanel>
-	);
+    );
 };
 
 export default MypluginSection;
