@@ -1,7 +1,8 @@
 ## Option Hooks
 
 Sometimes required to do something when some option(s) is changed. To do this, you need to use
-special `hooks` on updating options. The hook registration function `setUpdateHook` is available as one of the param in your component. Register a hook when necessary (for example, via `useEffect`) and it will be called when the value of the required option is changed:
+special `hooks` on updating options. The hook registration function `setUpdateHook` is available as one of props in your component. Register a hook when necessary (for example, via `useEffect`) and it will be called when the value of the required option is changed:
+
 ```js
 // WordPress dependencies
 
@@ -9,7 +10,7 @@ const { useState, useEffect, useCallback } = wp.element;
 
 // Zukit dependencies
 
-const { ZukitPanel, SelectItem } = wp.zukit.components;
+const { ZukitPanel, SelectItemControl } = wp.zukit.components;
 
 const MypluginSection = ({
     options,
@@ -38,7 +39,7 @@ const MypluginSection = ({
 
 	return (
         <ZukitPanel id="icons" initialOpen={ false } onToggle={ onToggle }>
-            <SelectItem
+            <SelectItemControl
                 columns={ 3 }
                 label={ __('Select Icon', 'myplugin') }
                 options={ icons }

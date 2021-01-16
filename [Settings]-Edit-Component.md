@@ -21,16 +21,16 @@ You usually don't need information from this object. For the most part, it will 
 
 ```php
     [
-        'version'		=> $this->version,
+        'version'       => $this->version,
         // yes, I know that should not use a variable as a text string
         // 'Poedit' will pull these strings from the plugin description
-        'title'			=> __($this->data['Name'], $domain),
-        'author'		=> __($this->data['Author'], $domain),
-        'link'			=> __($link, $domain),
-        'description'	=> __($desc, $domain),
-        'icon'			=> $this->get('appearance.icon'),
-        'colors'		=> $this->get('appearance.colors'),
-        'more' 			=> $this->extend_info(),
+        'title'         => __($this->data['Name'], $domain),
+        'author'        => __($this->data['Author'], $domain),
+        'link'          => __($link, $domain),
+        'description'   => __($desc, $domain),
+        'icon'          => $this->get('appearance.icon'),
+        'colors'        => $this->get('appearance.colors'),
+        'more'          => $this->extend_info(),
     ];
 ```
 
