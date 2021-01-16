@@ -35,7 +35,7 @@
 
 # Miscellaneous
 * [[!Naming Conventions|[Misc]-Naming]]
-* [[!Scripts & Styles Params|[Misc]-Enqueue-Params]]
+* [[Scripts & Styles Params|[Misc]-Enqueue-Params]]
 * [[Compatibility Check|[Misc]-Compatibility-Check]]
 * [[Snippets|[Misc]-Snippets]]
 * [[!Tables|[Misc]-Tables]]
