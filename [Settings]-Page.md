@@ -66,3 +66,5 @@ renderPage('myplugin', {
 ```
 
 This example will work provided that the `prefix` key is defined in [[your configuration|[Basics]-Config]] as `myplugin`.
+
+More details on how to create your own component for [[Edit Settings|[Settings]-Edit-Component]].
