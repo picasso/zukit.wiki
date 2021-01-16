@@ -26,7 +26,7 @@ if($this->is_option('option3', 'value3')) {
     add_image_size($name, $width, $height, $crop);
 }
 
-// will be set ['more_option' => ['nextkey' => true]]
+// will be set ['more_option']['nextkey'] = true
 $this->set_option('more_option.nextkey', true);
 
 ```

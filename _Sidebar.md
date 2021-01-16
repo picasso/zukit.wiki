@@ -34,7 +34,7 @@
 
 
 # Miscellaneous
-* [[!Naming Conventions|[Misc]-Naming]]
+* [[Naming Conventions|[Misc]-Naming]]
 * [[Scripts & Styles Params|[Misc]-Enqueue-Params]]
 * [[Compatibility Check|[Misc]-Compatibility-Check]]
 * [[Snippets|[Misc]-Snippets]]
