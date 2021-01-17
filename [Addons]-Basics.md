@@ -80,11 +80,9 @@ public function admin_enqueue($hook) {
 
 &#x2757; Please note that the plugin/theme `prefix` will be automatically added to the filename (which is passed as the first argument for all scripts/styles methods). So if you call a method with argument `'colors'` and your plugin prefix is `'myplugin'`, then the framework will try to load the file `'myplugin-colors'`. If you want to change this behavior, then pass the `'add_prefix'` set to __false__ as one of the params.
 
-> &#x2757; нужно избавиться от $hook на front-end!!! Это не правильно, там $hook не доступен и не имеет смысла!
 ```php
-public function enqueue($hook) {
-        // prefix won't be added to filename
-        $this->enqueue_style('frontend-colors', ['add_prefix' => false]);
-    }
+public function enqueue() {
+    // prefix won't be added to filename
+    $this->enqueue_style('frontend-colors', ['add_prefix' => false]);
 }
 ```
