@@ -27,19 +27,18 @@ Otherwise, the argument `$file` is considered a filename and the full path to th
 Relative paths are created by the `get_filepath` method and it looks like this:
 
 ```php
-public function get_filepath($is_style, $is_frontend, $file, $without_root = false) {
+
+public function get_filepath($is_style, $is_frontend, $file) {
     $dir = $is_frontend ? ($is_style ? 'css' : 'js') : ($is_style ? 'admin/css' : 'admin/js');
-    $filename = sprintf($is_style ? '/%2$s/%1$s.css' : '/%2$s/%1$s.min.js', $file, $dir);
-    return $without_root ? $filename : ($this->dir.$filename);
+    return sprintf($is_style ? '/%2$s/%1$s.css' : '/%2$s/%1$s.min.js', $file, $dir);
 }
 ```
 
 Thus, if you are not satisfied with the folder structure for scripts and styles that the framework uses, then you can change this by overriding the `get_filepath` method in your class. For example, if you want all scripts and styles to be in one `dist` directory without splitting into subdirectories, then this method will look like this:
 
 ```php
-public function get_filepath($is_style, $is_frontend, $file, $without_root = false) {
-    $filename = sprintf($is_style ? '/dist/%1$s.css' : '/dist/%1$s.min.js', $file);
-    return $without_root ? $filename : ($this->dir.$filename);
+public function get_filepath($is_style, $is_frontend, $file) {
+    return sprintf($is_style ? '/dist/%1$s.css' : '/dist/%1$s.min.js', $file);
 }
 ```
 
@@ -83,5 +82,7 @@ Parameters affecting only styles:
 ### Note
 
 The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `debug` property of your class is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development).
+
+Returns a script/style `handle` if it has been enqueued/registered, __false__ on failure.
 
 &#x2757; Only if a script/style file is found in the specified folder, it will be enqueued. If the file is not found, then an error message with details will be written to the default log.
