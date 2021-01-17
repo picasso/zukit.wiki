@@ -7,7 +7,7 @@ the [[Naming Conventions|[Misc]-Naming]].
 
 ### Scripts
 
-To load JS scripts, you need to override the `should_load_js` method in which to return __true__ if the script should be loaded (if the script is not needed, then overriding the method is not required). The method has two arguments: `$is_frontend` and `$hook`. The script file name will be generated automatically based on the `prefix` (see [[configuration|[Basics]-Config]]). For the script loaded to the front-end it will be the file `js/<prefix>.min.js`, and for the admin pages it will be the file `admin/js/<prefix>.min.js`. If the admin script contains only the [[Settings Page|[Settings]-Page]] management, then it is better to limit its loading only to this page using the helper method `ends_with_slug` (see example).
+To load JS scripts, you need to override the `should_load_js` method in which to return __true__ if the script should be loaded (if the script is not needed, then overriding the method is not required). The method has two arguments: `$is_frontend` and `$hook` (the last argument is always __null__ for front-end scripts/styles, because it doesn't make sense there). The script file name will be generated automatically based on the `prefix` (see [[configuration|[Basics]-Config]]). For the script loaded to the front-end it will be the file `js/<prefix>.min.js`, and for the admin pages it will be the file `admin/js/<prefix>.min.js`. If the admin script contains only the [[Settings Page|[Settings]-Page]] management, then it is better to limit its loading only to this page using the helper method `ends_with_slug` (see example).
 
 ```php
 // for front-end and admin scripts
@@ -27,7 +27,7 @@ To load styles, you need to override the `should_load_css` method. The arguments
 
 ### Enqueue more
 
-If you need to load more than one file for script or styles, then you need to override the `enqueue_more` method. It also has two arguments: `$is_frontend` and `$hook`. For convenience, you can use the helper methods `sprintf_dir` and `sprintf_uri`, which work similarly to the `sprintf` function, but add plugin directory or *uri* to the beginning of the generated line, respectively. Also there are helper methods `enqueue_style` and `enqueue_script` for adding files on front-end pages and `admin_enqueue_style` and `admin_enqueue_script` for adding files on admin pages. All of these methods have the same set of arguments: `$file` and `$params`. More details about script and styles enqueue parameters are described in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]].
+If you need to load more than one file for script or styles, then you need to override the `enqueue_more` method. It also has two arguments: `$is_frontend` and `$hook` (the last argument is always __null__ for front-end scripts/styles, because it doesn't make sense there). For convenience, you can use the helper methods `sprintf_dir` and `sprintf_uri`, which work similarly to the `sprintf` function, but add plugin directory or *uri* to the beginning of the generated line, respectively. Also there are helper methods `enqueue_style` and `enqueue_script` for adding files on front-end pages and `admin_enqueue_style` and `admin_enqueue_script` for adding files on admin pages. All of these methods have the same set of arguments: `$file` and `$params`. More details about script and styles enqueue parameters are described in the [[Scripts & Styles Params|[Misc]-Enqueue-Params]].
 
 ```php
 protected function enqueue_more($is_frontend, $hook) {
