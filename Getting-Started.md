@@ -15,6 +15,8 @@ class my_Plugin extends zukit_Plugin {
 }
 ```
 
+&#x274C; __Attention!__ You should not define a class constructor `__construct` in a new class.
+
 Since `zukit_Plugin` is based on the singleton concept, you can access the __instance__ of your class through the static method `instance`. But be sure to pass the path for your plugin/theme there at the first call (the easiest way is to pass the magic constant `__FILE__`). For convenience, I recommend creating a function that makes it easier to access the instance of your class:
 
 ```php
@@ -38,7 +40,7 @@ defined('ABSPATH') || die('No direct script access allowed!');
 myplugin(__FILE__);
 ```
 
-&#x274C; __Attention!__ You should not define a class constructor `__construct` in a new class.
+&#x2757; If you want to use the built-in compatibility test then it is better to initialize your plugin/theme using the method described in [[Compatibility Check|[Misc]-Compatibility-Check]].
 
 ### Alternative to class constructor
 
