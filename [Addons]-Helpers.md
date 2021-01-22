@@ -22,7 +22,7 @@ Your add-on does not need to add action to the `init` and `admin_init` events - 
 
 ### Options
 
-To work with the add-on options, it is recommended to use your add-on class methods. These methods allow you to get, set and delete options and the methods themselves take care of updating plugin options as needed. Using the `is_plugin_option` method, you can check the option value of the plugin that owns this add-on.
+To work with the add-on options, it is recommended to use your add-on class methods. These methods allow you to get, set and delete __only__  add-on options and the methods themselves take care of updating plugin options as needed. Using the `is_plugin_option` method, you can check the option value of the plugin that owns this add-on.
 
 + __get_option(`$key`, `$default = ''`)__
 + __is_option(`$key`, `$check_value = true`)__

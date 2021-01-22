@@ -59,7 +59,7 @@ If some key is missing in your configuration, then it will be taken from the def
 
         // appearance
         'appearance'    => [
-            'icon'          => 'images/logo.svg',
+            'icon'          => '<images/logo.svg>',
             'colors'        => [],
         ],
 

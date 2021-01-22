@@ -3,6 +3,7 @@
 Sometimes required to do something when some option(s) is changed. To do this, you need to use
 special `hooks` on updating options. The hook registration function `setUpdateHook` is available as one of props in your component. Register a hook when necessary (for example, via `useEffect`) and it will be called when the value of the required option is changed:
 
+> &#x2757; Улучшить пример, сейчас он немного путает... зачем сбрасывать иконки??
 ```js
 // WordPress dependencies
 

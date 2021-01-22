@@ -20,7 +20,7 @@
 * [[Appearance|[Settings]-Appearance]]
 * [[Sidebar|[Settings]-Sidebar]]
 * [[Panels|[Settings]-Panels]]
-* [[Debug|[Settings]-Debug]]
+* [[!Debug|[Settings]-Debug]]
 * [[Option Hooks|[Settings]-Hooks]]
 
 
@@ -30,6 +30,7 @@
 
 
 # Components
+* [[!Basics|[Components]-Basics]]
 * [[!Advanced Text Control|[Components]-Advanced-Text]]
 
 
@@ -38,7 +39,6 @@
 * [[Scripts & Styles Params|[Misc]-Enqueue-Params]]
 * [[Compatibility Check|[Misc]-Compatibility-Check]]
 * [[Snippets|[Misc]-Snippets]]
-* [[!Tables|[Misc]-Tables]]
 
 
 
