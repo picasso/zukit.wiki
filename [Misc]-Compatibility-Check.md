@@ -8,12 +8,13 @@ require_once('zukit/load.php');
 // compatibility check for Zukit
 if(Zukit::is_compatible(__FILE__)) {
 
-    // I recommend defining your class in a different file to avoid errors
-    // with non compatible WP or PHP version
-    // load your plugin class
+	// I recommend defining your class in a different file to avoid errors
+	// with non compatible WP or PHP version
+
+	// load your plugin class
 	require_once('includes/myplugin.php');
 
-    // first call to the instance of your class
+	// first call to the instance of your class
 	myplugin(__FILE__);
 }
 
@@ -27,7 +28,7 @@ if(Zukit::is_compatible(__FILE__), array(
     'min_wp'    => '5.3.0',
     'min_php'   => '7.3.0'
 )) {
-    require_once('includes/myplugin.php');
+	require_once('includes/myplugin.php');
 	myplugin(__FILE__);
 }
 
