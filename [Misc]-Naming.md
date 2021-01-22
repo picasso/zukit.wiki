@@ -11,7 +11,7 @@ The script/style names will be equivalent to the `prefix` you set in [[your conf
 
 The general plugin/theme `prefix` will be automatically added to the names of scripts/styles for add-ons (unless you force this off for a specific script/style as indicated in the [[Add-on Scripts & Styles|[Addons]-Basics#add-on-scripts--styles]]).
 
-The suffix `'blocks'` will be automatically appended to the script/style file names for your Custom Blocks.
+The suffix `'blocks'` will be automatically appended to the script/style file names for your [[Custom Blocks|[Blocks]-Basics]].
 
 ### Example for naming conventions
 
