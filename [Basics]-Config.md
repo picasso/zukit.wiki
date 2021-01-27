@@ -48,6 +48,39 @@ If some key is missing in your configuration, then it will be taken from the def
         // key to store options in the database
         'options_key'   => '<prefix>_options',
 
+        // front-end script & style
+        'script'	=> [
+            'deps'			=> [],
+            'data'			=> [
+    			'ajaxurl'       => admin_url('admin-ajax.php'),
+    			'nonce'     	=> wp_create_nonce('<prefix>_ajax_nonce'),
+    			'slug'			=> '<slug>',
+    		],
+            'handle'		=> '<prefix>-<suffix>',
+        ],
+        'style'		=> [
+            'deps'			=> [],
+            'handle'		=> '<prefix>-<suffix>',
+        ],
+
+        // plugin/theme settings page script & style
+        'settings_script'	=> [
+            'deps'		=> ['zukit'],
+            'data'		=> [
+    			'jsdata_name'	=> '<prefix>_settings',
+    			'router'		=> '<router>',
+    			'options' 		=> '<options>',
+    			'info'			=> '<info>',
+    			'debug'			=> '<debugdata>',
+    			'actions' 		=> [],
+    		],
+            'handle'	=> '<prefix>',
+        ],
+        'settings_style'	=> [
+            'deps'		=> ['zukit'],
+            'handle'	=> '<prefix>',
+        ],
+
         // admin settings
         'admin'         => [
             'hook'          =>	'options-general.php',
@@ -74,7 +107,27 @@ If some key is missing in your configuration, then it will be taken from the def
             'nonce'         => '<prefix>-ajax_nonce',
             'root'          => '<prefix>',  // Custom REST API namespace root
             'version'       => 1,           // Custom REST API namespace version
-        ]
+        ],
 
+        // Gutenberg Custom blocks
+        'blocks'        => [ 			
+            'blocks'			=> [],
+			'frontend_blocks'	=> [],
+			'namespace'			=> null,
+
+			// instance of class inheriting the class 'zukit_Blocks' if was created
+			'instance'			=> null,
+
+			// scripts and styles we should load for the WordPress Block Editor (Gutenberg)
+			'load_zukit'		=> true,
+			'load_css'			=> true,
+			'load_frontend_css'	=> true,
+			'load_frontend_js'	=> false,
+			'handle'			=> null,
+
+			'dynamic'			=> false,
+			'metakeys'			=> false,
+			'no_excerpt'		=> false,
+        ],
     ];
 ```
