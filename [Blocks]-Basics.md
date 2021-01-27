@@ -8,7 +8,7 @@ In order to use this functionality, you need to specify a list of blocks in [[yo
 
 ### Blocks Names and Namespace
 
-The minimum you should do is specify the names of the block/blocks you are going to support. This is done through the `blocks` key in the `blocks` section of the configuration. You can specify one name or an array of names if you want to register multiple blocks. The names can be specified together with the namespace in the form `myplugin/block-one` or you can specify the namespace separately and list only the block names (in this case, the namespace you specified will be added to the block name automatically). You can also change which blocks are available on your front-end (by default, all are assumed to be available).
+The minimum you should do is specify the names of the block/blocks you are going to support. This is done through the `blocks` key in the `blocks` section of the configuration. You can specify one name or an array of names if you want to register multiple blocks. The names can be specified together with the namespace in the form `myplugin/block-one` or you can specify the `namespace` separately and list only the block names (in this case, the namespace you specified will be added to the block name automatically). You can also change which blocks are available on your front-end (by default, all are assumed to be available).
 
 ```php
 protected function config() {
@@ -16,7 +16,7 @@ protected function config() {
         // other config options...         
 
         // custom blocks
-        'blocks'			=> [
+        'blocks'          => [
             'namespace'         => 'myplugin',
             'blocks'            => ['block-one', 'block-two'],
             'frontend_blocks'   => 'block-one',
@@ -27,4 +27,4 @@ protected function config() {
 
 ### Scripts & Styles
 
-Основная функциональность блоков реализуется на JavaScript. Собственно поэтому скрипт для ваших блоков будет загружаться автоматически по запросу WordPress. Имя для скрипта и его расположение будет сформировано на базе [[Naming Conventions|[Misc]-Naming]]. Вы можете изменить это переопределив ключ `handle` в конфигурации. Если вам не требуется загружать CSS стили для Gutenberg Blocks редактора, то вам нужно задать ключ `load_css` установленым в __false__ (тут речь идет о стилях, которые требуются вашим блокам в редакторе Gutenberg, но не о тех, что нужны блоку для правильного отображения на front-end - о них речь пойдет ниже).
+The main functionality of the blocks is implemented in JavaScript. That is why the script for your blocks will be loaded automatically when requested by WordPress. The name for the script and its location will be generated based on [[Naming Conventions|[Misc]-Naming]]. You can change this by overriding the `handle` key in the config. If you do not need to load CSS styles for the WordPress Block Editor, then you need to set the `load_css` key to __false__ (here we are talking about the styles that are required by your blocks in the Block Editor, but not those that are needed for the block to display correctly on front-end - they will be discussed below).
