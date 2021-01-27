@@ -72,14 +72,24 @@ protected function enqueue_more($is_frontend, $hook) {
 
 > &#x2757; нужно переделать на config!!! Более логично!
 
-Enqueue parameters for the main script & styles can be set by overriding the `js_params` methods for the script or `css_params` for the styles. If the array does not contain a key or the key value is *null*, then the default value will be used. By default, an array of dependencies is empty for front-end and `['zukit']` for admin script and styles. With parameters, you can also specify `defer` and `async` attributes for the script if needed. Examples of setting parameters for scripts and styles:
+Enqueue parameters for the main script & styles can be set via [[your configuration|[Basics]-Config]]. For the front-end, you must set the parameters for the `style` and `script` keys and for [[the Settings Page|[Settings]-Page]] - for the `settings_script` and `settings_style` keys. These are the same parameters used when calling [[enqueue methods|[Misc]-Enqueue-Params]]. With parameters, you can also specify `defer` and `async` attributes for the script if needed. Examples of setting parameters for scripts and styles:
 
 ```php
-// redefine dependencies for scripts and 'in-footer' param
-protected function js_params($is_frontend) {
-    return [
-        'deps'	     => $is_frontend ? ['jquery'] : null,
-        'bottom'     => $is_frontend ? true : false,
+protected function config() {
+    return  [
+        // other config options...         
+
+        // redefine dependencies for scripts and 'in-footer' param
+        'script'            => [
+            'deps'      => ['jquery'],
+            'bottom'    => true,
+        ],    
+        // redefine dependencies for the Settings Page styles and handle
+        'settings_style'    => [
+            'deps'	    => ['wp-edit-post', 'wp-editor-font'],
+            'handle'    => 'my-gallery',
+        ],    
+
     ];
 }
 
@@ -93,14 +103,6 @@ private function enqueue_recaptcha() {
 		'async'       => true,
 		'defer'       => true,
 	]);
-}
-
-// redefine dependencies for styles and handle
-protected function css_params($is_frontend) {
-    return [
-        'deps'	    => $is_frontend ? [] : ['wp-edit-post', 'wp-editor-font'],
-        'handle'    => $is_frontend ? 'my-gallery' : null,
-    ];    
 }
 ```
 
