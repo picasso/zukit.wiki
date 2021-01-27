@@ -50,17 +50,17 @@ If some key is missing in your configuration, then it will be taken from the def
 
         // front-end script & style
         'script'	=> [
-            'deps'			=> [],
-            'data'			=> [
+            'deps'      => [],
+            'data'      => [
                 'ajaxurl'      => admin_url('admin-ajax.php'),
                 'nonce'        => wp_create_nonce('<prefix>_ajax_nonce'),
                 'slug'         => '<slug>',
     		],
-            'handle'		=> '<prefix>-<suffix>',
+            'handle'    => '<prefix>-<suffix>',
         ],
         'style'		=> [
-            'deps'             => [],
-            'handle'           => '<prefix>-<suffix>',
+            'deps'      => [],
+            'handle'    => '<prefix>-<suffix>',
         ],
 
         // plugin/theme settings page script & style
@@ -68,12 +68,12 @@ If some key is missing in your configuration, then it will be taken from the def
             'deps'		=> ['zukit'],
             'data'		=> [
                 'jsdata_name'   => '<prefix>_settings',
-    			'router'        => '<router>',
-    			'options'       => '<options>',
-    			'info'          => '<info>',
-    			'debug'         => '<debugdata>',
-    			'actions'       => [],
-    		],
+			    'router'        => '<router>',
+			    'options'       => '<options>',
+			    'info'          => '<info>',
+			    'debug'         => '<debugdata>',
+			    'actions'       => [],
+            ],
             'handle'	=> '<prefix>',
         ],
         'settings_style'	=> [
