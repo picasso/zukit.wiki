@@ -22,7 +22,7 @@ protected function should_load_js($is_frontend, $hook) {
 
 ### Styles
 
-To load styles, you need to override the `should_load_css` method. The arguments and logic are the same as with scripts. For styles loaded on the front-end it will be the file `css/<prefix>.css`, and for the admin pages it will be the file `admin/css/<prefix>.css`.
+To load styles, you need to override the `should_load_css` method. The arguments and logic are the same as with scripts. For styles loaded on the front-end it will be the file `css/<prefix>.css`, and for the admin pages it will be the file `admin/css/<prefix>.css`. You can set your own names and even your own directory structure (see the [[Naming Conventions|[Misc]-Naming]]).
 
 ### Enqueue more
 
