@@ -2,8 +2,8 @@
 
 Methods for enqueue scripts and styles on front-end:
 
-+ __enqueue_style(`$file`, `$params = []`)__
-+ __enqueue_script(`$file`, `$params = []`)__
++ __enqueue_style(`$file`, `$params = []`, `$handle_only = false`)__
++ __enqueue_script(`$file`, `$params = []`, `$handle_only = false`)__
 
 Methods for enqueue scripts and styles on back-end (admin page):
 
@@ -53,6 +53,7 @@ Available parameters (`$params`) and their default values:
         'bottom'        => true,
         'data'          => null,
         'register_only' => false,
+        'handle_only'   => false,
         'absolute'      => false,
         'async'         => false,
         'defer'         => false,
@@ -65,6 +66,7 @@ Parameters common for both scripts and styles:
 + __deps__ - an array of registered script/style handles this script/style depends on
 + __handle__ - name of the script/style. Should be unique. If is __null__ then it will be generated from the `$file` argument (will be the filename from the path or will be equal to `<prefix>` if `$file` is equal to __null__)
 + __register_only__ - registers the script/style only and does NOT enqueue it
++ __handle_only__ - calculates a script/style handle and returns it without enqueue or register
 + __absolute__ - if is __true__, then the argument `$file` is considered *absolute* and is not modified
 
 Parameters affecting only scripts:
@@ -84,5 +86,7 @@ Parameters affecting only styles:
 The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `debug` property of your class is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development).
 
 Returns a script/style `handle` if it has been enqueued/registered, __false__ on failure.
+
+Returns a script/style `handle` if param `handle_only` is set to __true__, without enqueue/register the script/style, __false__ on failure.
 
 &#x2757; Only if a script/style file is found in the specified folder, it will be enqueued. If the file is not found, then an error message with details will be written to the default log.
