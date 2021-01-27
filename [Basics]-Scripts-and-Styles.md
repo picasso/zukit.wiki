@@ -68,14 +68,14 @@ protected function enqueue_more($is_frontend, $hook) {
 
 // params to enqueue Google reCAPTCHA script
 private function enqueue_recaptcha() {
-	$absolute_path = 'https://www.google.com/recaptcha/api.js?hl='.get_locale();
-	$this->enqueue_script($absolute_path, [
-		'handle'      => 'recaptcha2',
-		'bottom'      => false,
-		'absolute'    => true,
-		'async'       => true,
-		'defer'       => true,
-	]);
+    $absolute_path = 'https://www.google.com/recaptcha/api.js?hl='.get_locale();
+    $this->enqueue_script($absolute_path, [
+        'handle'      => 'recaptcha2',
+        'bottom'      => false,
+        'absolute'    => true,
+        'async'       => true,
+        'defer'       => true,
+    ]);
 }
 ```
 
