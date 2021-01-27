@@ -52,33 +52,33 @@ If some key is missing in your configuration, then it will be taken from the def
         'script'	=> [
             'deps'			=> [],
             'data'			=> [
-    			'ajaxurl'       => admin_url('admin-ajax.php'),
-    			'nonce'     	=> wp_create_nonce('<prefix>_ajax_nonce'),
-    			'slug'			=> '<slug>',
+                'ajaxurl'      => admin_url('admin-ajax.php'),
+                'nonce'        => wp_create_nonce('<prefix>_ajax_nonce'),
+                'slug'         => '<slug>',
     		],
             'handle'		=> '<prefix>-<suffix>',
         ],
         'style'		=> [
-            'deps'			=> [],
-            'handle'		=> '<prefix>-<suffix>',
+            'deps'             => [],
+            'handle'           => '<prefix>-<suffix>',
         ],
 
         // plugin/theme settings page script & style
         'settings_script'	=> [
             'deps'		=> ['zukit'],
             'data'		=> [
-    			'jsdata_name'	=> '<prefix>_settings',
-    			'router'		=> '<router>',
-    			'options' 		=> '<options>',
-    			'info'			=> '<info>',
-    			'debug'			=> '<debugdata>',
-    			'actions' 		=> [],
+                'jsdata_name'   => '<prefix>_settings',
+    			'router'        => '<router>',
+    			'options'       => '<options>',
+    			'info'          => '<info>',
+    			'debug'         => '<debugdata>',
+    			'actions'       => [],
     		],
             'handle'	=> '<prefix>',
         ],
         'settings_style'	=> [
-            'deps'		=> ['zukit'],
-            'handle'	=> '<prefix>',
+            'deps'        => ['zukit'],
+            'handle'      => '<prefix>',
         ],
 
         // admin settings
@@ -111,23 +111,23 @@ If some key is missing in your configuration, then it will be taken from the def
 
         // Gutenberg Custom blocks
         'blocks'        => [ 			
-            'blocks'			=> [],
-			'frontend_blocks'	=> [],
-			'namespace'			=> null,
+            'blocks'            => [],
+			'frontend_blocks'   => [],
+			'namespace'         => null,
 
 			// instance of class inheriting the class 'zukit_Blocks' if was created
-			'instance'			=> null,
+			'instance'          => null,
 
 			// scripts and styles we should load for the WordPress Block Editor (Gutenberg)
-			'load_zukit'		=> true,
-			'load_css'			=> true,
-			'load_frontend_css'	=> true,
-			'load_frontend_js'	=> false,
-			'handle'			=> null,
+			'load_zukit'        => true,
+            'load_css'          => true,
+			'load_frontend_css' => true,
+			'load_frontend_js'  => false,
+			'handle'            => null,
 
-			'dynamic'			=> false,
-			'metakeys'			=> false,
-			'no_excerpt'		=> false,
+			'dynamic'           => false,
+			'metakeys'          => false,
+            'no_excerpt'        => false,
         ],
     ];
 ```
