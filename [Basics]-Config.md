@@ -112,21 +112,21 @@ If some key is missing in your configuration, then it will be taken from the def
         // Gutenberg Custom blocks
         'blocks'        => [ 			
             'blocks'            => [],
-			'frontend_blocks'   => [],
-			'namespace'         => null,
+            'frontend_blocks'   => [],
+            'namespace'         => null,
 
-			// instance of class inheriting the class 'zukit_Blocks' if was created
-			'instance'          => null,
+            // instance of class inheriting the class 'zukit_Blocks' if was created
+            'instance'          => null,
 
-			// scripts and styles we should load for the WordPress Block Editor (Gutenberg)
-			'load_zukit'        => true,
+            // scripts and styles we should load for the WordPress Block Editor (Gutenberg)
+            'load_zukit'        => true,
             'load_css'          => true,
-			'load_frontend_css' => true,
-			'load_frontend_js'  => false,
-			'handle'            => null,
+            'load_frontend_css' => true,
+            'load_frontend_js'  => false,
+            'handle'            => null,
 
-			'dynamic'           => false,
-			'metakeys'          => false,
+            'dynamic'           => false,
+            'metakeys'          => false,
             'no_excerpt'        => false,
         ],
     ];
