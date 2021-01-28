@@ -70,8 +70,8 @@ class my_Blocks extends zukit_Blocks {
     protected function get_block_args($block) {
         if($block === 'myplugin/my-block') {
             $args = [
-                'editor_script'	=> 'my-block-script',
-                'style'	=> 'my-block',
+                'editor_script'  => 'my-block-script',
+                'style'          => 'my-block',
             ];
         } else {
             return parent::get_block_args($block);
