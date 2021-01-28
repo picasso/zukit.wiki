@@ -76,7 +76,7 @@ class my_Blocks extends zukit_Blocks {
         } else {
             return parent::get_block_args($block);
         }
-	}
+    }
 
     // 'block_assets' will be called in the Block Editor as well as on front-end
     // here you can load front-end theme/plugin scripts for the Block Editor
