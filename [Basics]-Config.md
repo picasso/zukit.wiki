@@ -33,7 +33,7 @@ $namespace = sprintf('%1$s/v%2$s', $$this->get('api.root'), $$this->get('api.ver
 
 ### Default configuration
 
-If some key is missing in your configuration, then it will be taken from the default configuration. The default values are shown below (this is not real code, but simply a "description" of all the defaults - in reality, the default values are initialized in different parts of the code). The values in <angle brackets> are the values that will be replaced in real code with the values of your plugin/theme.
+If some key is missing in your configuration, then it will be taken from the default configuration. The default values are shown below (this is not real code, but simply a "description" of all the defaults - in reality, the default values are initialized in different parts of the code). The values in `<angle brackets>` are the values that will be replaced in real code with the values of your plugin/theme.
 
 ```php
     [
