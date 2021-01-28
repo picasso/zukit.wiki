@@ -73,6 +73,7 @@ class my_Blocks extends zukit_Blocks {
                 'editor_script'  => 'my-block-script',
                 'style'          => 'my-block',
             ];
+            return $args;
         } else {
             return parent::get_block_args($block);
         }
