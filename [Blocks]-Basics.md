@@ -59,3 +59,56 @@ protected function config() {
     ];
 }
 ```
+
+### Instance
+
+By default, the framework creates an instance of the `zukit_Blocks` class if the list of blocks in the configuration is not empty. Usually the basic functionality of this class is sufficient for most cases. But there is an option when you can use your class inheriting the class `zukit_Blocks`. This will allow you to override many methods and more flexible control over the process of registering blocks and loading scripts / styles. In order for the framework to use the instance of your class, it must be passed in the configuration using the `instance` key.
+
+```php
+class my_Blocks extends zukit_Blocks {
+
+    protected function get_block_args($block) {
+        if($block === 'myplugin/my-block') {
+            $args = [
+                'editor_script'	=> 'my-block-script',
+                'style'	=> 'my-block',
+            ];
+        } else {
+            return parent::get_block_args($block);
+        }
+	}
+
+    // 'block_assets' will be called in the Block Editor as well as on front-end
+    // here you can load front-end theme/plugin scripts for the Block Editor
+    public function block_assets() {
+        if(is_admin()) {
+            $recaptcha_path = 'https://www.google.com/recaptcha/api.js?hl='.get_locale();
+            $this->enqueue_script($recaptcha_path, [
+                'handle'      => 'recaptcha2',
+                'bottom'      => false,
+                'absolute'    => true,
+                'async'       => true,
+                'defer'       => true,
+            ]);
+        }
+    }
+}
+```
+
+```php
+protected function config() {
+
+    $my_blocks = new my_Blocks;
+    return  [
+        // other config options...         
+
+        // custom blocks
+        'blocks'          => [
+            'namespace'         => 'myplugin',
+            'blocks'            => 'my-block',
+
+            'instance'          => $my_blocks,
+        ],
+    ];
+}
+```

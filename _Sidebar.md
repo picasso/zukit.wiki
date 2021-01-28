@@ -25,7 +25,7 @@
 
 
 # Custom Blocks
-* [[!Basics|[Blocks]-Basics]]
+* [[Basics|[Blocks]-Basics]]
 * [[!REST API requests|[Blocks]-REST-API]]
 
 
