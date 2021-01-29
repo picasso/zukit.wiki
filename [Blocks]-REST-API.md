@@ -79,7 +79,7 @@ export default SomeBlockEdit;
 
 ### Plugin/theme options store
 
-Read-only store `zudata` does not require a `router` to work. Therefore, custom hooks can be used immediately to access the data of this store. Unlike `zudata`, custom store for plugin/theme options requires a [[router|[Basics]-Ajax#rest-api-router]]. And to use custom hooks for this store, you need to create them using a special function. Your JavaScript receives a router for working with the REST API as part of a JSON object (for more details, see section [[Scripts & Styles|[Basics]-Scripts-and-Styles#json-data-for-the-main-scripts]]).
+Read-only store `zudata` does not require a `router` to work. Therefore, custom hooks can be used immediately to access the data of this store. Unlike `zudata`, custom store for plugin/theme `options` requires a [[router|[Basics]-Ajax#rest-api-router]]. And to use custom hooks for this store, you need to create them using a special function. Your JavaScript receives a router for working with the REST API as part of a JSON object (for more details, see section [[Scripts & Styles|[Basics]-Scripts-and-Styles#json-data-for-the-main-scripts]]).
 
 After creating a store you get 4 custom hooks. Two for getting and setting a value by single key and two for group operations with options.
 
@@ -91,7 +91,6 @@ After creating a store you get 4 custom hooks. Two for getting and setting a val
 const { map } = lodash;
 const { __ } = wp.i18n;
 const { Spinner, SelectControl } = wp.components;
-const { useState } = wp.element;
 
 // Zukit dependencies
 
@@ -122,13 +121,10 @@ const {
 
 registerOptionsStore();
 
-const SomeBlockEdit = ({
-    attributes,
-    setAttributes,
-}) => {
+const SomeBlockEdit = () => {
 
     const setOption = useSetOption();
-    const theme = useGetOption('myplugin_theme');
+    const theme = useGetOption('theme');
 
     return (
         <div>
@@ -137,7 +133,7 @@ const SomeBlockEdit = ({
                     id="theme"
                     label={ __('Plugin Theme', 'myplugin') }
                     value={ theme }
-                    onChange={ value => setOption('myplugin_theme', value) }
+                    onChange={ value => setOption('theme', value) }
                     options={ themeOptions }
                 />
             ) }
