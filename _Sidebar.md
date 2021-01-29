@@ -26,7 +26,7 @@
 
 # Custom Blocks
 * [[Basics|[Blocks]-Basics]]
-* [[!REST API requests|[Blocks]-REST-API]]
+* [[REST API and Custom Stores|[Blocks]-REST-API]]
 
 
 # Components
