@@ -42,7 +42,7 @@ const SomeBlockEdit = ({
     // sorted and with nested levels
     const folderOptions = useFolders(null, true);
 
-	const galleries = useGalleries();
+    const galleries = useGalleries();
     const galleryOptions = map(galleries, val => ({ label: val.title, value: val.id }));
 
     return (
@@ -63,8 +63,8 @@ const SomeBlockEdit = ({
                     value={ currentGallery }
                     onChange={ value => setCurrentGallery(value) }
                     options={ galleryOptions }
-				/>
-			) }
+                />
+            ) }
             <LoaderControl
                 shape={ loader }
                 loaders={ loaders }
