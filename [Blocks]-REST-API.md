@@ -10,29 +10,73 @@ The framework supports a custom store in which you can add your data. In a basic
 
 To simplify the work with this store in JavaScript, it is recommended to use custom hooks that are included in the framework.
 
+```js
+// WordPress dependencies
 
+const { map } = lodash;
+const { __ } = wp.i18n;
+const { Spinner, SelectControl } = wp.components;
+const { useState } = wp.element;
 
+// Zukit dependencies
 
-```php
-protected function config() {
-    return  [
-        // other config options...         
+const { useFolders, useGalleries, useLoaders } = wp.zukit.data;
+const { LoaderControl, Loader } = wp.zukit.components;
 
-        // custom blocks
-        'blocks'          => [
-            'namespace'         => 'myplugin',
-            'blocks'            => 'super-block',
+const SomeBlockEdit = ({
+    attributes,
+	setAttributes,
+}) => {
 
-            // scripts and styles to be loaded for the WordPress Block Editor (Gutenberg)
-            'load_zukit'        => true,
-            'load_css'          => false,
-            'load_frontend_css' => true,
-            'load_frontend_js'  => true,
-            'handle'            => 'myplugin-super-block',
-        ],
-    ];
-}
+    const { loader } = attributes;
+
+    const [ currentFolder, setCurrentFolder ] = useState(0);
+    const [ currentGallery, setCurrentGallery ] = useState(0);
+
+    const loaders = useLoaders();
+
+    // const folders = useFolders();
+    // const unsortedFolderOptions = map(folders, val => ({ label: val.title, value: val.id }));
+
+    // if second argument 'asOptions' is true, then return folders formatted for SelectControl
+    // sorted and with nested levels
+	const folderOptions = useFolders(null, true);
+
+	const galleries = useGalleries();
+    const galleryOptions = map(galleries, val => ({ label: val.title, value: val.id }));
+
+	return (
+		<div>
+            { !folderOptions ? <Spinner/> : (
+                <SelectControl
+                    id="folders"
+                    label={ __('Folders', 'myplugin') }
+                    value={ currentFolder }
+                    onChange={ value => setCurrentFolder(value) }
+                    options={ folderOptions }
+                />
+            ) }
+            { !galleries ? <Spinner/> : (
+				<SelectControl
+					id="galleries"
+					label={ __('Galleries', 'myplugin') }
+					value={ currentGallery }
+					onChange={ value => setCurrentGallery(value) }
+					options={ galleryOptions }
+				/>
+			) }
+            <LoaderControl
+                shape={ loader }
+                loaders={ loaders }
+                setAttributes={ setAttributes }
+            />
+		</div>
+	);
+};
+
+export default SomeBlockEdit;
 ```
 
 
-> &#x2757; Description required
+
+> &#x2757; Please note
