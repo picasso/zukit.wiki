@@ -25,7 +25,7 @@ const { LoaderControl, Loader } = wp.zukit.components;
 
 const SomeBlockEdit = ({
     attributes,
-	setAttributes,
+    setAttributes,
 }) => {
 
     const { loader } = attributes;
@@ -40,13 +40,13 @@ const SomeBlockEdit = ({
 
     // if second argument 'asOptions' is true, then return folders formatted for SelectControl
     // sorted and with nested levels
-	const folderOptions = useFolders(null, true);
+    const folderOptions = useFolders(null, true);
 
 	const galleries = useGalleries();
     const galleryOptions = map(galleries, val => ({ label: val.title, value: val.id }));
 
-	return (
-		<div>
+    return (
+        <div>
             { !folderOptions ? <Spinner/> : (
                 <SelectControl
                     id="folders"
@@ -57,12 +57,12 @@ const SomeBlockEdit = ({
                 />
             ) }
             { !galleries ? <Spinner/> : (
-				<SelectControl
-					id="galleries"
-					label={ __('Galleries', 'myplugin') }
-					value={ currentGallery }
-					onChange={ value => setCurrentGallery(value) }
-					options={ galleryOptions }
+                <SelectControl
+                    id="galleries"
+                    label={ __('Galleries', 'myplugin') }
+                    value={ currentGallery }
+                    onChange={ value => setCurrentGallery(value) }
+                    options={ galleryOptions }
 				/>
 			) }
             <LoaderControl
@@ -70,8 +70,8 @@ const SomeBlockEdit = ({
                 loaders={ loaders }
                 setAttributes={ setAttributes }
             />
-		</div>
-	);
+        </div>
+    );
 };
 
 export default SomeBlockEdit;
