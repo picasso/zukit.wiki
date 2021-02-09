@@ -87,7 +87,7 @@ The `get_custom_value` method has the second argument `$params` - is an array wh
 ```php
 // example of using REST API to update statistics for 'post_id'
 protected function set_custom_value($request_id, $keys, $values) {
-    if($request_id !== 'my_update_stats') return null;
+    if($request_id !== 'my_stats') return null;
 
     $post_id = $values['id'];
     $value = $values['value'];

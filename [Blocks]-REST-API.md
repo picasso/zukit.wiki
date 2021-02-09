@@ -161,7 +161,7 @@ const { setupStore } = wp.zukit.data;
 // Create and register my custom store
 
 const MY_STORE = 'mypluging/stats';
-const fetchKey = 'mypluging_stats';
+const fetchKey = 'my_stats';
 
 const { register: registerMyStore } = setupStore({
     name: MY_STORE,
