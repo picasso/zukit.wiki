@@ -92,7 +92,7 @@ protected function set_custom_value($request_id, $keys, $values) {
     $post_id = $values['id'];
     $value = $values['value'];
 
-    if(empty($post_id)) return null;
+    if(empty($post_id)) return false;
 
     // Update statistics
     $this->update_stats($post_id, $value);
