@@ -35,6 +35,7 @@
 
 
 # Miscellaneous
+* [[Installation|[Misc]-Install]]
 * [[Naming Conventions|[Misc]-Naming]]
 * [[Scripts & Styles Params|[Misc]-Enqueue-Params]]
 * [[Compatibility Check|[Misc]-Compatibility-Check]]

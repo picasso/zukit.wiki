@@ -1,6 +1,6 @@
 ## Getting Started
 
-After you [[have added|Home]] the __Zukit__ framework in your project folder you can start using it.
+After you [[have added|[Misc]-Install]] the __Zukit__ framework in your project folder you can start using it.
 
 There are three simple steps involved in doing so:
 
