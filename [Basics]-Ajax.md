@@ -83,6 +83,7 @@ Instead of creating your custom endpoints, you can use special __cuget__ and __c
 
 The `get_custom_value` method has the second argument `$params` - is an array which can contain additional request parameters. The `set_custom_value` method has two additional arguments (`$keys` and `$values`) that contain the keys of the values to be updated and the values themselves.
 
+
 ```php
 // example of using REST API to update statistics for 'post_id'
 protected function set_custom_value($request_id, $keys, $values) {

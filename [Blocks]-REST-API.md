@@ -83,7 +83,7 @@ Read-only store `zudata` does not require a `router` to work. Therefore, custom 
 
 After creating a store you get 4 custom hooks. Two for getting and setting a value by single key and two for group operations with options.
 
-&#x2757; Don't forget to register the store you created (the store for `zudata` is automatically registered, for options you must do this in your code).
+> &#x2757; Don't forget to register the store you created (the store for `zudata` is automatically registered, for options you must do this in your code).
 
 ```js
 // WordPress dependencies
@@ -142,4 +142,54 @@ const SomeBlockEdit = () => {
 };
 
 export default SomeBlockEdit;
+```
+
+### Plugin/theme custom store
+
+There are situations when you need to maintain your own store with the data necessary for the plugin/theme to work. In this case, you can also use the functionality of the framework.
+
+The easiest way is to use special REST API methods `cuget` and `cuset` - how to do this on the server side is detailed in [[Custom REST API endpoints|[Basics]-Ajax#custom-rest-api-endpoints-simple-way]].
+
+If you do not need complex data processing, then the default values are enough. You just need to define the name of the store, choose whether you will save data in the store or it will only be read-on and define a `fetchKey` that will connect your store with processing REST API requests on the server (`$request_id` argument for the `get_custom_value` and` set_custom_value` methods):
+
+```js
+
+// Zukit dependencies
+
+const { setupStore } = wp.zukit.data;
+
+// Create and register my custom store
+
+const MY_STORE = 'mypluging/stats';
+const fetchKey = 'mypluging_stats';
+
+const { register: registerMyStore } = setupStore({
+    name: MY_STORE,
+    fetchKey,
+});
+
+registerMyStore();
+```
+
+I recommend creating custom hooks to make it easier to work with the store.
+
+
+```js
+// WordPress dependencies
+
+const { useSelect, useDispatch } = wp.data;
+
+// Custom hooks which get and set my custom store data
+const useStats = (key, params) => {
+	const { data = null } = useSelect((select) => {
+		return { data: select(MY_STORE).getValue(key, params) };
+	}, [key, params]);
+
+	return isEmpty(data) ? null : data;
+};
+
+const useSetStats = () => {
+    const { updateValues } = useDispatch(MY_STORE);
+    return (key, value) => updateValues({ [key]: value });
+};
 ```
