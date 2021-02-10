@@ -24,15 +24,6 @@ if(Zukit::is_compatible(__FILE__)) {
 You can change the minimum values ​​of the required versions for your plugin/theme by passing additional parameters to the `is_compatible` method (but these values ​​cannot be less than those required for __Zukit__ to work) or define them in your plugin/theme header (see below):
 
 ```php
-// compatibility check for Zukit
-if(Zukit::is_compatible(__FILE__), array(
-    'min_wp'    => '5.3.0',
-    'min_php'   => '7.3.0'
-)) {
-	require_once('includes/myplugin.php');
-	myplugin(__FILE__);
-}
-
 /*
 Plugin Name: My Plugin
 Description: Wonderful plugin that will change this world.
@@ -41,4 +32,13 @@ Author: John Appleseed
 Requires at least: 5.4.0
 Requires PHP: 7.2.0
 */
+
+// compatibility check for Zukit
+if(Zukit::is_compatible(__FILE__), array(
+    'min_wp'    => '5.3.0',
+    'min_php'   => '7.3.0'
+)) {
+	require_once('includes/myplugin.php');
+	myplugin(__FILE__);
+}
 ```
