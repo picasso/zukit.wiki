@@ -30,25 +30,25 @@ You can define some actions that will be executed from the Settings Page via AJA
 protected function extend_actions() {
     return [
         [
-            'label'		=> __('Update Galleries', 'myplugin'),
-            'value'		=> 'myplugin_update_galleries',
-            'icon'		=> 'admin-customizer',
-            'color'		=> 'gold',
-            'help'		=> __('Galleries will be updated for all images', 'myplugin'),
+            'label'     => __('Update Galleries', 'myplugin'),
+            'value'     => 'myplugin_update_galleries',
+            'icon'      => 'admin-customizer',
+            'color'     => 'gold',
+            'help'      => __('Galleries will be updated for all images', 'myplugin'),
         ],
         [
-            'label'		=> __('Convert Galleries', 'myplugin'),
-            'value'		=> 'myplugin_convert_galleries',
-            'color'		=> 'green',
-            'depends'	=> $this->is_convertible() ? 'galleries' : false,
+            'label'     => __('Convert Galleries', 'myplugin'),
+            'value'     => 'myplugin_convert_galleries',
+            'color'     => 'green',
+            'depends'   => $this->is_convertible() ? 'galleries' : false,
         ],
         [
-            'label'		=> __('Clean All Cached Data', 'myplugin'),
-            'value'		=> 'myplugin_reset_cached',
-            'icon'		=> 'dismiss',
-            'color'		=> 'magenta',
-            'help'		=> __('Clear all cached data referenced to galleries', 'myplugin'),
-            'depends'	=> '!disable_cache',
+            'label'     => __('Clean All Cached Data', 'myplugin'),
+            'value'     => 'myplugin_reset_cached',
+            'icon'      => 'dismiss',
+            'color'     => 'magenta',
+            'help'      => __('Clear all cached data referenced to galleries', 'myplugin'),
+            'depends'   => '!disable_cache',
         ],
     ];
 }
