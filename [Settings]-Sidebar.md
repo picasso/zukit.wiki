@@ -24,7 +24,7 @@ protected function extend_info() {
 
 ## Sidebar actions
 
-You can define some actions that will be executed from the Settings Page via AJAX. To do this, you need to override the `extend_actions` method in which to return an array describing the actions that should be displayed in the sidebar. The `depends` key determines as usual whether the button is shown or not, depending on the value of the given option. If you specify the option name with an exclamation mark at the beginning (`!option`), the button will be displayed when option value is __false__ and will be hidden if __true__. If `depends` is __false__ then the button will not be displayed:
+You can define some actions that will be executed from the Settings Page via AJAX. To do this, you need to override the `extend_actions` method in which to return an array describing the actions that should be displayed in the sidebar. The `value` key is the name of the action that will be called by AJAX when the button is clicked - this is the `$action` argument which you must check in the `ajax_more` method (see below). The `depends` key determines as usual whether the button is shown or not, depending on the value of the given option. If you specify the option name with an exclamation mark at the beginning (`!option`), the button will be displayed when option value is __false__ and will be hidden if __true__. If `depends` is __false__ then the button will not be displayed:
 
 ```php
 protected function extend_actions() {
