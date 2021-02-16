@@ -85,7 +85,7 @@ Parameters affecting only styles:
 
 ### Note
 
-The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `refresh` param for script/style enqueue is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development). А toggle for managing this parameter is automatically added to the [[Debug Plugin panel|[Settings]-Debug]] in the sidebar on the Settings Page.
+The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `refresh` param for script/style enqueue is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used. А toggle for managing this parameter is automatically added to the [[Debug Plugin panel|[Settings]-Debug]] in the sidebar on the Settings Page.
 
 Returns a script/style `handle` if it has been enqueued/registered, __false__ on failure.
 
