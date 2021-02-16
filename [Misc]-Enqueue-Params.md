@@ -57,6 +57,7 @@ Available parameters (`$params`) and their default values:
         'absolute'      => false,
         'async'         => false,
         'defer'         => false,
+        'refresh'       => $this->debug,
         'media'         => 'all',
     ];
 ```
@@ -68,6 +69,7 @@ Parameters common for both scripts and styles:
 + __register_only__ - registers the script/style only and does NOT enqueue it
 + __handle_only__ - calculates a script/style handle and returns it without enqueue or register
 + __absolute__ - if is __true__, then the argument `$file` is considered *absolute* and is not modified
++ __refresh__ - if is __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development)
 
 Parameters affecting only scripts:
 
@@ -83,7 +85,7 @@ Parameters affecting only styles:
 
 ### Note
 
-The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `debug` property of your class is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development).
+The version of the plugin/theme (*that is specified in the main plugin file or in the stylesheet file for the theme*) will be used as the version for the enqueued script/style. If the `refresh` param for script/style enqueue is set to __true__, then instead of the plugin/theme version, a numerical sequence created from the timestamp of the last update of the script/style file will be used (which avoids file caching during development). А toggle for managing this parameter is automatically added to the [[Debug Plugin panel|[Settings]-Debug]] in the sidebar on the Settings Page.
 
 Returns a script/style `handle` if it has been enqueued/registered, __false__ on failure.
 
