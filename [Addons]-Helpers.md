@@ -32,12 +32,32 @@ To work with the add-on options, it is recommended to use your add-on class meth
 
 ### Scripts and styles
 
-The methods for enqueuing scripts/styles are also just bindings to plugin methods, but they automatically add the plugin/theme `prefix` to the filename passed in. To avoid this behavior, simply pass the `'add_prefix'` set to __false__ as one of the params.
+The methods for enqueuing scripts/styles are also just bindings to plugin methods, but they automatically add the plugin/theme `prefix` to the filename passed in. To avoid this behavior, simply pass the `'add_prefix'` set to __false__ as one of the params. If you need to load add-on script/styles only for the [[Settings Page|[Settings]-Page]] - use the `ends_with_slug` method.
 
 + __enqueue_style(`$file`, `$params = []`)__
 + __enqueue_script(`$file`, `$params = []`)__
 + __admin_enqueue_style(`$file`, `$params = []`)__
 + __admin_enqueue_script(`$file`, `$params = []`)__
++ __ends_with_slug(`$hook`, `$slug = null`)__
+
+```php
+public function admin_enqueue($hook) {
+    if(in_array($hook, ['customize.php', 'widgets.php'])) {
+        $this->admin_enqueue_script('widgets', [
+				'bottom'	=> false,
+				'deps'		=> [
+					'plupload',
+					'jquery-ui-draggable',
+					'jquery-ui-droppable',
+				],
+			]);
+			// prefix will be added to script name automatically
+			$this->admin_enqueue_style('widgets');
+    }
+    // add styles only for Settings Page (needed for Preview)
+    if($this->ends_with_slug($hook)) $this->admin_enqueue_style('widgets');
+}
+```
 
 ### Ajax
 
