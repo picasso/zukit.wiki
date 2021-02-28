@@ -31,7 +31,6 @@ You usually don't need information from this object. For the most part, it will 
         'icon'          => $this->get('appearance.icon'),
         'colors'        => $this->get('appearance.colors'),
         'more'          => $this->extend_info(),
-        'actions'       => $this->extend_actions(),
     ];
 ```
 

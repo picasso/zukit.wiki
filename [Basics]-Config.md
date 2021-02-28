@@ -72,7 +72,7 @@ If some key is missing in your configuration, then it will be taken from the def
                 'options'       => '<options>',
                 'info'          => '<info>',
                 'debug'         => '<debugdata>',
-                'actions'       => [],
+                'actions'       => '<actions>',
             ],
             'handle'    => '<prefix>',
         ],

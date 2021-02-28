@@ -119,7 +119,13 @@ protected function config() {
                 'jsdata_name'	=> 'myplugin_data',
                 'important_id'  => 12345,
             ],
-        ],    
+        ],
+        // add some data for the Settings Page        
+        'settings_script'	=> [
+            'data'  => [
+                'preview_mode'	=> $this->mode()
+            ],
+        ],
     ];
 }
 
