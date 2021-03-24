@@ -28,18 +28,18 @@ const { toggleOption } = wp.zukit.render;
 
 const EditMySettings = ({
         wp,
-		title,
-		options,
-		updateOptions,
+        title,
+        options,
+        updateOptions,
 }) => {
 
     const className = compareVersions(wp, '5.5.2') < 0 ? '__unsupported' : null;
 
-	return (
-		<PanelBody className={ className } title={ title }>
-			{ toggleOption(optionsData, options, updateOptions) }
-		</PanelBody>
-	);
+    return (
+        <PanelBody className={ className } title={ title }>
+            { toggleOption(optionsData, options, updateOptions) }
+        </PanelBody>
+    );
 };
 
 ```
