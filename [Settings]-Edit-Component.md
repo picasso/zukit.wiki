@@ -6,6 +6,7 @@ What this component will be is your own business. The framework only provides a 
 This component takes in parameters, called props (short for "properties"):
 
 + __id__ - this is the `prefix` you defined in [[your configuration|[Basics]-Config]]
++ __wp__ - current version of WordPress (e.g. `5.4.4`)
 + __info__ - object with plugin/theme data
 + __title__ - default Settings Page title (you can use it or not)
 + __options__ - plugin/theme options
@@ -14,6 +15,34 @@ This component takes in parameters, called props (short for "properties"):
 + __noticeOperations__ - object that gives access to [functions](https://github.com/WordPress/gutenberg/blob/master/packages/components/src/higher-order/with-notices/README.md) for creating notices in the Settings Page
 + __setUpdateHook__ - method for creating hooks on option update (see [[Option Hooks|[Settings]-Hooks]] for details)
 
+### WordPress version
+
+In rare cases, you need to implement different logic for earlier versions of WordPress and for the current one. Knowing the current version of WordPress will help you implement one and your component gets the version value as one of its props. To compare strings with versions, you can use the `compareVersions(a, b)` functions that are included in the framework's `utils` module. The function returns a number *less* than 0 if __a < b__, a number *greater* than zero if __a > b__ and 0 if versions are *equal*.
+
+
+```js
+// Zukit dependencies
+
+const { compareVersions } = wp.zukit.utils;
+const { toggleOption } = wp.zukit.render;
+
+const EditMySettings = ({
+        wp,
+		title,
+		options,
+		updateOptions,
+}) => {
+
+    const className = compareVersions(wp, '5.5.2') < 0 ? '__unsupported' : null;
+
+	return (
+		<PanelBody className={ className } title={ title }>
+			{ toggleOption(optionsData, options, updateOptions) }
+		</PanelBody>
+	);
+};
+
+```
 
 ### Info
 
