@@ -34,9 +34,9 @@ Requires PHP: 7.2.0
 */
 
 // compatibility check for Zukit
-if(Zukit::is_compatible(__FILE__), array(
+if(Zukit::is_compatible(__FILE__, array(
     'min_wp'    => '5.3.0',
-    'min_php'   => '7.3.0'
+    'min_php'   => '7.3.0')
 )) {
 	require_once('includes/myplugin.php');
 	myplugin(__FILE__);
