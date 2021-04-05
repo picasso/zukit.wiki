@@ -55,7 +55,7 @@ const EditMySettings = ({
 	return (
 		<PanelBody title={ title }>
 			{ toggleOption(optionsData, options, updateOptions) }
-			{ selectOption(options[selectData.id], selectData, updateOptions) }
+			{ selectOption(selectData, options[selectData.id], updateOptions) }
 		</PanelBody>
 	);
 };
@@ -66,5 +66,13 @@ renderPage('myplugin', {
 ```
 
 This example will work provided that the `prefix` key is defined in [[your configuration|[Basics]-Config]] as `myplugin`.
+
+### toggleOption and selectOption
+
+The toggleOption and selectOption functions are just helpers that output a set of __toggle__ buttons or __select__ drop-down list based on the option values and data to display (passed to the function as the first argument). The data is an array of objects, each element of the array describes the representation of the option. The `label` and` help` keys are used for the corresponding parameters of the ToggleControl and SelectControl components.
+
+The `help` line can contain simple Markdown markup (`bold`, `italic`, `link`) - in this case, it will be formatted appropriately on output.
+
+The `depends` key determines as usual whether the toggle/select is shown or not, depending on the value of the given option. See ([[Sidebar actions|[Settings]-Sidebar#sidebar-actions]]) for more details on `depends` capabilities.
 
 More details on how to create your own component for [[Edit Settings|[Settings]-Edit-Component]].
