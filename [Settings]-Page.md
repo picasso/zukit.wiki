@@ -74,7 +74,7 @@ This example will work provided that the `prefix` key is defined in [[your confi
 
 ### toggleOption and selectOption
 
-The toggleOption and selectOption functions are just helpers that output a set of __toggle__ buttons or __select__ drop-down list based on the option values and data to display (passed to the function as the first argument). The data is an array of objects, each element of the array describes the representation of the option. The `label` and` help` keys are used for the corresponding parameters of the `ToggleControl` and `SelectControl` components.
+The toggleOption and selectOption functions are just helpers that output a set of __toggle__ buttons or __select__ drop-down list based on the option values and data to display (passed to the function as the first argument). The data is an array of objects, each element of the array describes the representation of the option. The `label` and `help` keys are used for the corresponding parameters of the `ToggleControl` and `SelectControl` components.
 
 The `help` line can contain simple Markdown markup (`bold`, `italic`, `link`) - in this case, it will be formatted appropriately on output.
 
