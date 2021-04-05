@@ -21,7 +21,11 @@ const optionsData = {
 	},
 	option1_1: {
 		label: 	__('Use Option1_1?', 'myplugin'),
-		// Markdown supported: *text* - em, **text** - strong, `text` - highlighted, [name](link) - named link
+		// Markdown supported:
+		//    *text* - em
+		//    **text** - strong
+		//    `text` - highlighted
+		//    [name](link) - named link
 		help:	__('Detailed and **more in-depth description** of option1_1.', 'myplugin'),
         // will be displayed only when 'option1' is true
         depends: 'option1',
