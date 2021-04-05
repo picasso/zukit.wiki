@@ -38,7 +38,7 @@ const optionsData = {
 const selectData = {
 	id: 'font_size',
 	label: 	__('Font Size', 'myplugin'),
-	help:	__('Choose which page slug will be considered as a gallery', 'myplugin'),
+	help:	__('Choose which page slug will be considered as a **gallery**', 'myplugin'),
 	options: [
 		{ value: 'small', label: __('Small font size', 'myplugin') },
 		{ value: 'normal', label: __('Normal font size', 'myplugin') },
