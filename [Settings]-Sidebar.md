@@ -2,7 +2,7 @@
 
 The "__Plugin info__" section displays information about the plugin version and its author. Additional information can be added there. To do this, you need to override the `extend_info` method in which to return an array, each element of the array describes a information string: `label` and `value`.
 
-If you also specify the `depends` key, then when you change the value of this option, additional information will be re-requested from the server via AJAX (this is needed when some information depends on the options configuration). Can use path as key for the `depends` array. 
+If you also specify the `depends` key, then when you change the value of this option, additional information will be re-requested from the server via AJAX (this is needed when some information depends on the options configuration). The value on the `depends` key can be a string (when depending on one option) or an array of strings (when depending on several options). Can use path as key for the `depends` array.
 
 If you add a `link` key, the information will be displayed as a external link, where the link value will be used for the `href` attribute and `value` for the link content. Also, if `value` is __null__, then the information string will be skipped when displayed:
 
@@ -33,7 +33,9 @@ protected function extend_info() {
 
 ## Sidebar actions
 
-You can define some actions that will be executed from the Settings Page via AJAX. To do this, you need to override the `extend_actions` method in which to return an array describing the actions that should be displayed in the sidebar. The `value` key is the name of the action that will be called by AJAX when the button is clicked - this is the `$action` argument which you must check in the `ajax_more` method (see below). The `depends` key determines as usual whether the button is shown or not, depending on the value of the given option. If you specify the option name with an exclamation mark at the beginning (`!option`), the button will be displayed when option value is __false__ and will be hidden if __true__. If `depends` is __false__ then the button will not be displayed:
+You can define some actions that will be executed from the Settings Page via AJAX. To do this, you need to override the `extend_actions` method in which to return an array describing the actions that should be displayed in the sidebar. The `value` key is the name of the action that will be called by AJAX when the button is clicked - this is the `$action` argument which you must check in the `ajax_more` method (see below).
+
+The `depends` key determines as usual whether the button is shown or not, depending on the value of the given option. The value on the `depends` key can be a *string* (when depending on one option) or an *array* of strings (when depending on several options). Can use path as key for the `depends` array. If you specify the option name with an exclamation mark at the beginning (`!option`), the button will be displayed when option value is __false__ and will be hidden if __true__. If `depends` is __false__ then the button will not be displayed. If you are using an array for the `depends` key, then you can specify a comparison operation for the option values - the first element of the array determines what the logical operator will be (comparison by __AND__ or __OR__). If the first element is not equal to `&&` or `||`, then the comparison will be by __OR__:
 
 ```php
 protected function extend_actions() {
@@ -57,7 +59,7 @@ protected function extend_actions() {
             'icon'      => 'dismiss',
             'color'     => 'magenta',
             'help'      => __('Clear all cached data referenced to galleries', 'myplugin'),
-            'depends'   => '!disable_cache',
+            'depends'   => ['&&', 'cached_galleries', '!disable_cache'],
         ],
     ];
 }
