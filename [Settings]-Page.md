@@ -17,11 +17,12 @@ const { renderPage, toggleOption, selectOption } = wp.zukit.render;
 const optionsData = {
 	option1: {
 		label: 	__('Use Option1?', 'myplugin'),
-		help:	__('Detailed description for option1.', 'myplugin'),
+		help:	__('Detailed description of option1.', 'myplugin'),
 	},
 	option1_1: {
 		label: 	__('Use Option1_1?', 'myplugin'),
-		help:	__('Detailed description for option1_1.', 'myplugin'),
+		// Markdown supported: *text* - em, **text** - strong, `text` - highlighted, [name](link) - named link
+		help:	__('Detailed and **more in-depth description** of option1_1.', 'myplugin'),
         // will be displayed only when 'option1' is true
         depends: 'option1',
         // divider will be added after this option
@@ -29,8 +30,8 @@ const optionsData = {
 		divider: 2,
 	},
 	option2: {
-		label: 	__('Use Option2?', 'myplugin'),
-		help:	__('Detailed description for option2.', 'myplugin'),
+		label: 	__('Use Option2', 'myplugin'),
+		help:	__('Detailed description for option2. Do not forget to visit my [website](https://www.myplugin.com).', 'myplugin'),
 	},
 };
 
@@ -73,6 +74,6 @@ The toggleOption and selectOption functions are just helpers that output a set o
 
 The `help` line can contain simple Markdown markup (`bold`, `italic`, `link`) - in this case, it will be formatted appropriately on output.
 
-The `depends` key determines as usual whether the toggle/select is shown or not, depending on the value of the given option. See ([[Sidebar actions|[Settings]-Sidebar#sidebar-actions]]) for more details on `depends` capabilities.
+The `depends` key determines as usual whether the toggle/select is shown or not, depending on the value of the given option. See [[Sidebar actions|[Settings]-Sidebar#sidebar-actions]] for more details on `depends` capabilities.
 
 More details on how to create your own component for [[Edit Settings|[Settings]-Edit-Component]].
