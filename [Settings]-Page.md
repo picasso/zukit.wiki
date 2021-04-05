@@ -29,7 +29,7 @@ const optionsData = {
        help: __('Detailed and **more in-depth description** of option1_1.', 'myplugin'),
        // will be displayed only when 'option1' is true
        depends: 'option1',
-       // divider will be added after this option
+       // divider will be added before this option
        // 2em -> margins above and under the divider
        divider: 2,
     },
@@ -49,6 +49,7 @@ const selectData = {
        { value: 'large', label: __('Large font size', 'myplugin') },
     ],
     defaultValue: 'normal',
+    divider: 3,
 }
 
 const EditMySettings = ({
