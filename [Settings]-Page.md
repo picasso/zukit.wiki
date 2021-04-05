@@ -16,37 +16,37 @@ const { renderPage, toggleOption, selectOption } = wp.zukit.render;
 
 const optionsData = {
     option1: {
-	    label: 	__('Use Option1?', 'myplugin'),
-	    help:	__('Detailed description of option1.', 'myplugin'),
+       label: __('Use Option1?', 'myplugin'),
+       help: __('Detailed description of option1.', 'myplugin'),
     },
     option1_1: {
-	    label: 	__('Use Option1_1?', 'myplugin'),
-	    // Markdown supported:
-	    //    *text* - em
-	    //    **text** - strong
-	    //    `text` - highlighted
-	    //    [name](link) - named link
-	    help:	__('Detailed and **more in-depth description** of option1_1.', 'myplugin'),
-	    // will be displayed only when 'option1' is true
-	    depends: 'option1',
-	    // divider will be added after this option
-	    // 2em -> margins above and under the divider
-	    divider: 2,
+       label: __('Use Option1_1?', 'myplugin'),
+       // Markdown supported:
+       //    *text* - em
+       //    **text** - strong
+       //    `text` - highlighted
+       //    [name](link) - named link
+       help: __('Detailed and **more in-depth description** of option1_1.', 'myplugin'),
+       // will be displayed only when 'option1' is true
+       depends: 'option1',
+       // divider will be added after this option
+       // 2em -> margins above and under the divider
+       divider: 2,
     },
     option2: {
-	    label: 	__('Use Option2', 'myplugin'),
-	    help:	__('Detailed description for option2. Do not forget to visit my [website](https://www.myplugin.com).', 'myplugin'),
+       label: __('Use Option2', 'myplugin'),
+       help: __('Detailed description for option2. Do not forget to visit my [website](https://www.myplugin.com).', 'myplugin'),
     },
 };
 
 const selectData = {
     id: 'font_size',
-    label: 	__('Font Size', 'myplugin'),
-    help:	__('Choose which page slug will be considered as a **gallery**', 'myplugin'),
+    label: __('Font Size', 'myplugin'),
+    help: __('Choose which page slug will be considered as a **gallery**', 'myplugin'),
     options: [
-	    { value: 'small', label: __('Small font size', 'myplugin') },
-	    { value: 'normal', label: __('Normal font size', 'myplugin') },
-	    { value: 'large', label: __('Large font size', 'myplugin') },
+       { value: 'small', label: __('Small font size', 'myplugin') },
+       { value: 'normal', label: __('Normal font size', 'myplugin') },
+       { value: 'large', label: __('Large font size', 'myplugin') },
     ],
     defaultValue: 'normal',
 }
@@ -58,10 +58,10 @@ const EditMySettings = ({
 }) => {
 
     return (
-	    <PanelBody title={ title }>
-	        { toggleOption(optionsData, options, updateOptions) }
-	        { selectOption(selectData, options[selectData.id], updateOptions) }
-	    </PanelBody>
+       <PanelBody title={ title }>
+          { toggleOption(optionsData, options, updateOptions) }
+          { selectOption(selectData, options[selectData.id], updateOptions) }
+       </PanelBody>
     );
 };
 
