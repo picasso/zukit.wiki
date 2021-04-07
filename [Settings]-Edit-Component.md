@@ -86,8 +86,8 @@ The second argument (optional) is a `callback` that will be called when a respon
 ```php
 private function sanitize_stats($data) {
     return is_array($data) ? [
-        'id'   => intval($data['id'] ?? 0),
-        'name' => sanitize_text_field($data['name'] ?? ''),
+        'id'    => intval($data['id'] ?? 0),
+        'name'  => sanitize_text_field($data['name'] ?? ''),
     ] : null;
 }
 
