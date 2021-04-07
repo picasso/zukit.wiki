@@ -77,15 +77,25 @@ As mentioned above, you probably won't need this method.
 
 __ajaxAction(`params`, `callback`)__ -  method for performing some actions via Ajax.
 
-The first argument can be a string, and then this is the name of the action to which your plugin should react in the `ajax_more` method. If this argument is an object, then there must be two keys: `action` and `value`. These are exactly the arguments that will be passed to your `ajax_more` method.
+The first argument can be a string, and then this is the name of the action to which your plugin should react in the `ajax_more` method. If this argument is an object, then there must be two keys: `action` and `value`. These are exactly the arguments that will be passed to your `ajax_more` method. `action` is a string that identifies your action and it will be sanitized in the framework. `value` is additional data that you can pass to your handler.
+
+__Please note__ that, unlike `$action`, the `$value` parameter is not sanitized in the framework and this is entirely your responsibility and __must__ be done in your code.
 
 The second argument (optional) is a `callback` that will be called when a response is received from the server and to which the `data` element of Ajax response will be passed as an argument. It is recommended that you create a response with the helper method `create_notice`.
 
 ```php
+private function sanitize_stats($data) {
+    return is_array($data) ? [
+        'id'    => intval($data['id'] ?? 0),
+        'name' => sanitize_text_field($data['name'] ?? ''),
+    ] : null;
+}
+
 // if you just need to return data
 public function ajax_more($action, $value) {
     if($action === 'myplugin_update_stats') {
-        $stats = $this->update_stats($value);
+        $sanitized_value = $this->sanitize_stats($value);
+        $stats = $this->update_stats($sanitized_value);
         return $this->create_notice('data', null, $stats);
     }
     return null;
@@ -94,7 +104,8 @@ public function ajax_more($action, $value) {
 // if you need to return data and display an info message as notice
 public function ajax_more($action, $value) {
     if($action === 'myplugin_update_stats') {
-        $stats = $this->update_stats($value);
+        $sanitized_value = $this->sanitize_stats($sanitized_value);
+        $stats = $this->update_stats($sanitized_value);
         return $this->create_notice(
             'infodata', // combine 'info' with 'data'
             'Plugin statistics are updated',

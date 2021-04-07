@@ -65,13 +65,17 @@ protected function extend_actions() {
 }
 ```
 
-You must also define the response to AJAX requests for these actions. This is done by overriding the `ajax_more` method. You need to check the `$action` (*action name*) and perform the necessary actions. If this given `$action` is not processed, then __null__ must be returned from this method. To form data for the response from the action, you can use the helper method `create_notice`:
+You must also define the response to AJAX requests for these actions. This is done by overriding the `ajax_more` method. You need to check the `$action` (*action name*) and perform the necessary actions. If this given `$action` is not processed, then __null__ must be returned from this method.
+
+__Please note__ that, unlike `$action`, the `$value` parameter is not sanitized in the framework and this is entirely your responsibility and __must__ be done in your code.
+
+To form data for the response from the action, you can use the helper method `create_notice`:
 
 ```php
 public function ajax_more($action, $value) {
     if($action === 'myplugin_reset_cached') return $this->reset_cached();
     else if($action === 'myplugin_convert_galleries') return $this->convert_galleries();
-    else if($action === 'myplugin_update_galleries') return $this->update();
+    else if($action === 'myplugin_update_galleries') return $this->update(sanitize_text_field($value));
     else return null;
 }
 
