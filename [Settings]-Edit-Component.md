@@ -110,7 +110,8 @@ public function ajax_more($action, $value) {
             // combine 'info' with 'data'
             'infodata',
             'Plugin statistics are updated',
-            $stats);
+            $stats
+        );
     }
     return null;
 }
