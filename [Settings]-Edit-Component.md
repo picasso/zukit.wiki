@@ -86,7 +86,7 @@ The second argument (optional) is a `callback` that will be called when a respon
 ```php
 private function sanitize_stats($data) {
     return is_array($data) ? [
-        'id'    => intval($data['id'] ?? 0),
+        'id'   => intval($data['id'] ?? 0),
         'name' => sanitize_text_field($data['name'] ?? ''),
     ] : null;
 }
@@ -107,7 +107,8 @@ public function ajax_more($action, $value) {
         $sanitized_value = $this->sanitize_stats($sanitized_value);
         $stats = $this->update_stats($sanitized_value);
         return $this->create_notice(
-            'infodata', // combine 'info' with 'data'
+            // combine 'info' with 'data'
+            'infodata',
             'Plugin statistics are updated',
             $stats);
     }
