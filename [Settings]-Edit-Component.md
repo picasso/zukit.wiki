@@ -128,7 +128,7 @@ public function ajax_more($action, $value) {
 }
 ```
 
-For sidebar actions, see [[Sidebar Actions|[Settings]-Sidebar#sidebar-actions]] for more details.
+For sidebar actions, see [[the appropriate section|[Settings]-Sidebar#sidebar-actions]] for more details.
 
 
 ### noticeOperations
