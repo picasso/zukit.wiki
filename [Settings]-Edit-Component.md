@@ -118,9 +118,9 @@ public function ajax_more($action, $value) {
         $sanitized_value = $this->sanitize_stats($sanitized_value);
         $stats = $this->update_stats($sanitized_value);
         return $this->create_notice(
-            // combine 'info' with 'data'
+            // combine 'info' status with 'data'
             'infodata',
-            'Plugin statistics are updated',
+            'Plugin statistics updated',
             $stats
         );
     }

@@ -87,7 +87,7 @@ public function reset_cached() {
 ```
 ## Sidebar "MoreActions" Slot
 
-Sometimes you need to embed your code in the __actions panel__, which gives you complete freedom both in displaying the component and in interacting with the server. In this case, you can use the `MoreActions` slot that is built into the action panel.
+Sometimes you need to embed your code in the __actions panel__, which gives you complete freedom both in displaying the component and in interacting with the server. In this case, you can use the `MoreActions` slot that is built into the action panel. Anything you put inside `<ZukitSidebar.MoreActions>` will go to the action panel. If you are not familiar with the __SlotFill__ concept, you can read more in [Block Editor Handbook](https://developer.wordpress.org/block-editor/reference-guides/components/slot-fill/).
 
 ```js
 // WordPress dependencies
@@ -102,7 +102,7 @@ const { ZukitSidebar } = wp.zukit.components;
 
 // Internal dependencies
 
-import { complexProcessing, buttonIcon } from './func.js';
+import { complexProcessing, buttonIcon } from './utils.js';
 
 const EditMySettings = ({
     title,
@@ -131,4 +131,26 @@ const EditMySettings = ({
 renderPage('myplugin', {
     edit: EditMySettings,
 });
+```
+
+In order for your component to be displayed in the action panel, you also need to add a special element
+with the `hasMoreActions` key in the array, which is returned by the `extend_actions` method:
+
+```php
+protected function extend_actions() {
+    return [
+        [
+            // an indication that we will use the slot for 'MoreActions'
+            'hasMoreActions'	=> true,
+        ],
+        [
+            'label'     => __('Revoke Cookie', 'myplugin'),
+            'value'     => 'myplugin_revoke_cookie',
+            'icon'      => 'food',
+            'color'     => 'gold',
+            'help'      => __('Set "expires" value on cookie for 1970 which leads to cookie **deleting**.', 'myplugin'),
+            'depends'   => 'cookie_notice'',
+        ],
+    ];
+}
 ```
