@@ -82,6 +82,7 @@ The first argument can be a string, and then this is the name of the action to w
 The second argument (optional) is a `callback` that will be called when a response is received from the server and to which the `data` element of Ajax response will be passed as an argument. It is recommended that you create a response with the helper method `create_notice`.
 
 ```js
+// in your js code
 ajaxAction({
     action: 'myplugin_update_stats',
     value: { id: selectedId, name: statsName },
@@ -93,6 +94,7 @@ ajaxAction({
 __Please note__ that, unlike `$action`, the `$value` parameter is not sanitized in the framework and this is entirely your responsibility and __must__ be done in your code.
 
 ```php
+// in your php code
 private function sanitize_stats($data) {
     return is_array($data) ? [
         'id'   => intval($data['id'] ?? 0),
