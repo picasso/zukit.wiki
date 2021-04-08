@@ -128,6 +128,9 @@ public function ajax_more($action, $value) {
 }
 ```
 
+For sidebar actions, see [[Sidebar Actions|[Settings]-Sidebar#sidebar-actions]] for more details.
+
+
 ### noticeOperations
 
 If you need to display notice on the Settings Page, you can do it as follows:
