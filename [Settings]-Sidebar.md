@@ -133,8 +133,7 @@ renderPage('myplugin', {
 });
 ```
 
-In order for your component to be displayed in the action panel, you also need to add a special element
-with the `hasMoreActions` key in the array, which is returned by the `extend_actions` method:
+In order for your component to be displayed in the action panel, you also need to add a special element with the `hasMoreActions` key in the array, which is returned by the `extend_actions` method:
 
 ```php
 protected function extend_actions() {
@@ -149,8 +148,36 @@ protected function extend_actions() {
             'icon'      => 'food',
             'color'     => 'gold',
             'help'      => __('Set "expires" value on cookie for 1970 which leads to cookie **deleting**.', 'myplugin'),
-            'depends'   => 'cookie_notice'',
+            'depends'   => 'cookie_notice',
         ],
     ];
 }
+```
+
+If you want your component (button) in the action panel to look consistent with other actions (buttons), then you can use the `ZukitSidebar.ActionButton` framework component:
+
+```js
+// Zukit dependencies
+
+const { ZukitSidebar } = wp.zukit.components;
+
+const MyComplexAction = ({
+    label,
+    help,
+    onAction,
+}) => {
+    return (
+       <ZukitSidebar.MoreActions>
+           <ZukitSidebar.ActionButton
+               color="green"
+               icon="welcome-widgets-menus"
+               label={ label }
+               help={ help }
+               onClick={ onAction }
+           />
+       </ZukitSidebar.MoreActions>       
+    );
+};
+
+export default MyComplexAction;
 ```
