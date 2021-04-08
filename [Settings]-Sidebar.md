@@ -85,5 +85,51 @@ public function reset_cached() {
     return $this->create_notice('success', __('All cached data were cleared.', 'myplugin'));
 }
 ```
+## Sidebar "MoreActions" Slot
 
 Sometimes you need to embed your code in the __actions panel__, which gives you complete freedom both in displaying the component and in interacting with the server. In this case, you can use the `MoreActions` slot that is built into the action panel.
+
+```js
+// WordPress dependencies
+
+const { __ } = wp.i18n;
+const { PanelBody } = wp.components;
+
+// Zukit dependencies
+
+const { toggleOption, renderPage } = wp.zukit.render;
+const { ZukitSidebar } = wp.zukit.components;
+
+// Internal dependencies
+
+import { complexProcessing } from './func.js';
+
+const EditMySettings = ({
+    title,
+    options,
+    updateOptions,
+}) => {
+
+    return (
+       <PanelBody title={ title }>
+         { toggleOption(optionsData, options, updateOptions) }
+       </PanelBody>
+       <ZukitSidebar.MoreActions>
+         <h3>{ __('Very complex and flexible action', 'myplugin') }</h3>
+         <Button
+           isPrimary
+           disabled={ selectedId === 0 || isEmpty(title) }
+           className="__submit"
+           icon={ buttonIcon }
+           onClick={ complexProcessing }
+         >
+           { __('Click to run', 'myplugin') }
+         </Button>
+       </ZukitSidebar.MoreActions>       
+    );
+};
+
+renderPage('myplugin', {
+    edit: EditMySettings,
+});
+```
