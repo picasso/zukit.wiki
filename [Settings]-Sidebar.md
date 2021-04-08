@@ -85,3 +85,5 @@ public function reset_cached() {
     return $this->create_notice('success', __('All cached data were cleared.', 'myplugin'));
 }
 ```
+
+Sometimes you need to embed your code in the __actions panel__, which gives you complete freedom both in displaying the component and in interacting with the server. In this case, you can use the `MoreActions` slot that is built into the action panel.
