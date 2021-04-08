@@ -102,7 +102,7 @@ const { ZukitSidebar } = wp.zukit.components;
 
 // Internal dependencies
 
-import { complexProcessing } from './func.js';
+import { complexProcessing, buttonIcon } from './func.js';
 
 const EditMySettings = ({
     title,
@@ -112,19 +112,18 @@ const EditMySettings = ({
 
     return (
        <PanelBody title={ title }>
-         { toggleOption(optionsData, options, updateOptions) }
+           { toggleOption(optionsData, options, updateOptions) }
        </PanelBody>
        <ZukitSidebar.MoreActions>
-         <h3>{ __('Very complex and flexible action', 'myplugin') }</h3>
-         <Button
-           isPrimary
-           disabled={ selectedId === 0 || isEmpty(title) }
-           className="__submit"
-           icon={ buttonIcon }
-           onClick={ complexProcessing }
-         >
-           { __('Click to run', 'myplugin') }
-         </Button>
+           <h3>{ __('Very complex and flexible action', 'myplugin') }</h3>
+           <Button
+               isPrimary
+               className="__run"
+               icon={ buttonIcon }
+               onClick={ complexProcessing }
+           >
+               { __('Click to run', 'myplugin') }
+           </Button>
        </ZukitSidebar.MoreActions>       
     );
 };
