@@ -79,9 +79,18 @@ __ajaxAction(`params`, `callback`)__ -  method for performing some actions via A
 
 The first argument can be a string, and then this is the name of the action to which your plugin should react in the `ajax_more` method. If this argument is an object, then there must be two keys: `action` and `value`. These are exactly the arguments that will be passed to your `ajax_more` method. `action` is a string that identifies your action and it will be sanitized in the framework. `value` is additional data that you can pass to your handler.
 
-__Please note__ that, unlike `$action`, the `$value` parameter is not sanitized in the framework and this is entirely your responsibility and __must__ be done in your code.
-
 The second argument (optional) is a `callback` that will be called when a response is received from the server and to which the `data` element of Ajax response will be passed as an argument. It is recommended that you create a response with the helper method `create_notice`.
+
+```js
+ajaxAction({
+    action: 'myplugin_update_stats',
+    value: { id: selectedId, name: statsName },
+},
+    data => updatedStats(data)
+);
+```
+
+__Please note__ that, unlike `$action`, the `$value` parameter is not sanitized in the framework and this is entirely your responsibility and __must__ be done in your code.
 
 ```php
 private function sanitize_stats($data) {
