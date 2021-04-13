@@ -1,3 +1,5 @@
+![ZuKit - The Developer Framework for WordPress.](https://raw.githubusercontent.com/wiki/picasso/zukit/assets/banner-1544x500.png)
+
 &#x1F383; This in no way pretends to be *complete* documentation, but I think that by looking at the source codes you can understand a lot (in difficult places, I always tried to leave comments to explain what was happening). While this framework is used only by me, then all these descriptions are just *memos* for myself.
 
 ## Install
