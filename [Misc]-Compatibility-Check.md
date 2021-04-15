@@ -1,6 +1,6 @@
 ## Compatibility check
 
-The __Zukit__ framework is only compatible with WordPress version __5.1__ or older, and PHP version __7.0__ or older. The file `load.php` contains methods necessary for the check and also loads any required classes. In order to use the built-in compatibility test, it is recommended to initialize the framework and plugin/theme as follows:
+The __Zukit__ framework is only compatible with WordPress version __5.3__ or older, and PHP version __7.2__ or older. The file `load.php` contains methods necessary for the check and also loads any required classes. In order to use the built-in compatibility test, it is recommended to initialize the framework and plugin/theme as follows:
 
 ```php
 // loads any required classes
@@ -29,13 +29,13 @@ Plugin Name: My Plugin
 Description: Wonderful plugin that will change this world.
 Version: 1.0.0
 Author: John Appleseed
-Requires at least: 5.4.0
-Requires PHP: 7.2.0
+Requires at least: 5.7.0
+Requires PHP: 7.4.0
 */
 
 // compatibility check for Zukit
 if(Zukit::is_compatible(__FILE__, array(
-    'min_wp'    => '5.3.0',
+    'min_wp'    => '5.4.0',
     'min_php'   => '7.3.0')
 )) {
 	require_once('includes/myplugin.php');
