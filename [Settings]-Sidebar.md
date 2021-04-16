@@ -13,9 +13,10 @@ protected function extend_info() {
                 'label'		=> __('Images', 'myplugin'),
                 'value'		=> count($this->get_attachments()),
         ],
-        'galleries'     => empty($this->galleries) ? null : [
+        'galleries'     => [
                 'label'		=> __('Galleries', 'myplugin'),
-                'value'		=> count($this->galleries),
+                'value'		=> empty($this->galleries) ? null : count($this->galleries),
+                'depends' 	=> 'galleries',
         ],
         'zukit_link'	=> [
                 'label'		=> __('Contributors', 'myplugin'),
@@ -28,6 +29,20 @@ protected function extend_info() {
                 'depends' 	=> ['galleries', 'disable_cache'],
         ],
     ];
+}
+```
+
+Sometimes difficult situations arise when data for information is formed in an add-on, the creation of which, in turn, depends on some option. In this case, in order for the information to be re-requested from the server when this option `value` is changed, you can use a trick with a __fake info row__ that will never be shown but will depend on the option we need:
+
+```php
+// $this->stats is add-on which depends on 'use_stats' option
+protected function extend_info() {
+    return array_merge(
+        $this->stats ? $this->stats->stats_info() : [],
+        // we use a fake element that will never be displayed since the 'value' is null
+        // but will cause the hook to fire when the value of the 'use_stats' option changes
+        ['fake' => ['value' => null, 'depends' => 'use_stats']]
+    );
 }
 ```
 
