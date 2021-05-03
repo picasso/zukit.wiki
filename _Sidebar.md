@@ -47,3 +47,4 @@
 
 * [Zu Contact](https://github.com/picasso/zu-contact)
 * [Zu Media](https://github.com/picasso/zumedia)
+* [Zu Plus](https://github.com/picasso/zu-plus)
