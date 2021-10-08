@@ -6,7 +6,7 @@ There are situations when a custom block needs additional data from the server. 
 
 ### Read-only store that can be extended
 
-The framework supports a custom store in which you can add your data. In a basic configuration, this store (`zudata`) returns a set of SVG loaders that can be used in your components. The [Zu Media  plugin](https://github.com/picasso/zumedia) supplements the store with information about folders and galleries. You can also add your own data to this store - how to do this on the server side is detailed in [[Extending zudata|[Basics]-Ajax#extending-zudata]].
+The framework supports a custom store in which you can add your data. In a basic configuration, this store (`zudata`) returns a set of SVG loaders that can be used in your components. The [Zu Media  plugin](https://github.com/picasso/zumedia) supplements the store with information about folders and galleries. You can also add your own data to this store - how to do this on the server side is detailed in [[Extending zudata|[Basics]-REST-Ajax#extending-zudata]].
 
 To simplify the work with this store in JavaScript, it is recommended to use custom hooks that are included in the framework.
 
@@ -79,7 +79,7 @@ export default SomeBlockEdit;
 
 ### Plugin/theme options store
 
-Read-only store `zudata` does not require a `router` to work. Therefore, custom hooks can be used immediately to access the data of this store. Unlike `zudata`, custom store for plugin/theme `options` requires a [[router|[Basics]-Ajax#rest-api-router]]. And to use custom hooks for this store, you need to create them using a special function. Your JavaScript receives a router for working with the REST API as part of a JSON object (for more details, see section [[Scripts & Styles|[Basics]-Scripts-and-Styles#json-data-for-the-main-scripts]]).
+Read-only store `zudata` does not require a `router` to work. Therefore, custom hooks can be used immediately to access the data of this store. Unlike `zudata`, custom store for plugin/theme `options` requires a [[router|[Basics]-REST-Ajax#rest-api-router]]. And to use custom hooks for this store, you need to create them using a special function. Your JavaScript receives a router for working with the REST API as part of a JSON object (for more details, see section [[Scripts & Styles|[Basics]-Scripts-and-Styles#json-data-for-the-main-scripts]]).
 
 After creating a store you get 4 custom hooks. Two for getting and setting a value by single key and two for group operations with options.
 
@@ -148,7 +148,7 @@ export default SomeBlockEdit;
 
 There are situations when you need to maintain your own store with the data necessary for the plugin/theme to work. In this case, you can also use the functionality of the framework.
 
-The easiest way is to use special REST API methods `cuget` and `cuset` - how to do this on the server side is detailed in [[Custom REST API endpoints|[Basics]-Ajax#custom-rest-api-endpoints-simple-way]].
+The easiest way is to use special REST API methods `cuget` and `cuset` - how to do this on the server side is detailed in [[Custom REST API endpoints|[Basics]-REST-Ajax#custom-rest-api-endpoints-simple-way]].
 
 If you do not need complex data processing, then the default values are enough. You just need to define the name of the store, choose whether you will save data in the store or it will only be read-on and define a `fetchKey` that will connect your store with processing REST API requests on the server (`$request_id` argument for the `get_custom_value` and` set_custom_value` methods):
 

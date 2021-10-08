@@ -4,7 +4,7 @@
 * [[Options|[Basics]-Options]]
 * [[Actions|[Basics]-Actions]]
 * [[Scripts & Styles|[Basics]-Scripts-and-Styles]]
-* [[Ajax|[Basics]-Ajax]]
+* [[Ajax|[Basics]-REST-Ajax]]
 * [[Translations|[Basics]-Translations]]
 * [[Admin Page and Admin Menu|[Basics]-Admin-Page]]
 
