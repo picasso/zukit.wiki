@@ -76,7 +76,7 @@ public function blocks_enqueue_more($is_frontend, $block_name, $attributes) {
                 $this->enqueue_script($absolute_path, [
                     'handle'        => $this->prefix_it('recaptcha2'),
                     'bottom'        => false,
-                    'absolute'		=> true,
+                    'absolute'      => true,
                     'async'         => true,
                     'defer'         => true,
                 ]);
