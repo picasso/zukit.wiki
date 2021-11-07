@@ -71,7 +71,7 @@ public function blocks_enqueue_more($is_frontend, $block_name, $attributes) {
         // '$attributes' is an array of attributes for all blocks on the page
         foreach($attributes as $block_attr) {
             $recaptcha_enabled = $block_attr['useRecaptcha'] ?? false;
-			if($recaptcha_enabled) {
+            if($recaptcha_enabled) {
                 $absolute_path = 'https://www.google.com/recaptcha/api.js?hl=' . get_locale();
                 $this->enqueue_script($absolute_path, [
                     'handle'        => $this->prefix_it('recaptcha2'),
@@ -81,9 +81,9 @@ public function blocks_enqueue_more($is_frontend, $block_name, $attributes) {
                     'defer'         => true,
                 ]);
                 // we should enqueue reCaptcha only once, therefore, we interrupt the loop
-				break;
-			}
-		}
+                break;
+            }
+        }
     }
 }
 ```
