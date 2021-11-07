@@ -33,6 +33,27 @@ It's actually easy to get confused about when and what scripts/styles should be 
 
 The JS script that implements the block support in the WordPress Block Editor is the main one. This script is always loaded. There is also a stylesheet that supports your block presentation in the Block Editor. It may or may not be required if your block is fairly simple and does not require additional CSS rules. If you do not need styles for your block in the Block Editor, then their loading can be disabled using `load_css` (see above). In addition, there are styles that are responsible for the correct display of your block on the front-end. And, most likely, they will be needed inside the Block Editor as well, since it works in WYSIWYG mode. Of course, these styles can be simply duplicated into the stylesheet mentioned above, but it's much easier to load the file with the front-end styles. This can be controlled using the `load_frontend_css` key. By default it is set to __true__ and if you don't want your front-end styles to load in the Block Editor then set it to __false__. The same goes for the front-end JS script with the only difference that by default the `load_frontend_js` key is set to __false__.
 
+```php
+protected function config() {
+    return  [
+        // other config options...         
+
+        // custom blocks
+        'blocks'          => [
+            'namespace'         => 'myplugin',
+            'blocks'            => 'super-block',
+
+            // scripts and styles to be loaded for the WordPress Block Editor (Gutenberg)
+            'load_zukit'        => true,
+            'load_css'          => false,
+            'load_frontend_css' => true,
+            'load_frontend_js'  => true,
+            'handle'            => 'myplugin-super-block',
+        ],
+    ];
+}
+```
+
 Please note that front-end styles and scripts will only be loaded if you have specified this in the main plugin/theme using the `should_load_css` and `should_load_js` methods. If you need additional styles and scripts, then you need to override the `blocks_enqueue_more` method. The first argument to this method is `$is_frontend`, which will allow you to detect in which environment you are loading additional scripts/styles.
 
 If your block is present on the front-end page, then its main script and style will be loaded automatically (it depends on whether this block is in the `frontend_blocks` list and on the values ​​returned by the overridden methods `should_load_css` and `should_load_js`).
@@ -40,6 +61,8 @@ If your block is present on the front-end page, then its main script and style w
 If, in addition to the main scripts, you need to load additional scripts/styles on the front-end (for example, Google reCAPTCHA), then this is achieved by overriding the `blocks_enqueue_more` method. Unlike the Block Editor, for the front-end this method will be called with three arguments: `$is_frontend`,`$block_name` and `$attributes`. The second and third arguments will help you decide whether to load additional scripts if their presence is associated with some attributes of your block. On the page there may be several blocks, so `$attributes` is an array of attributes for all blocks on the page.
 
 &#x2757; And don't forget to add the block to the `frontend_blocks` list otherwise the `blocks_enqueue_more` method will not be called for your block.
+
+&#x2757; Please note that not all the attributes of your block will be included in the argument of this method, but only those for which the `source` has not been defined in their description (that is, only those attributes that remained inside the special comments for the block description).
 
 ```php
 // enqueue Google reCaptcha script if block 'my/form' with needed attributes found on page
@@ -65,28 +88,8 @@ public function blocks_enqueue_more($is_frontend, $block_name, $attributes) {
 }
 ```
 
-Please note that not all the attributes of your block will be included in the argument of this method, but only those for which the `source` has not been defined in their description (that is, only those attributes that remained inside the special comments for the block description).
 
-```php
-protected function config() {
-    return  [
-        // other config options...         
 
-        // custom blocks
-        'blocks'          => [
-            'namespace'         => 'myplugin',
-            'blocks'            => 'super-block',
-
-            // scripts and styles to be loaded for the WordPress Block Editor (Gutenberg)
-            'load_zukit'        => true,
-            'load_css'          => false,
-            'load_frontend_css' => true,
-            'load_frontend_js'  => true,
-            'handle'            => 'myplugin-super-block',
-        ],
-    ];
-}
-```
 
 ### Instance
 
