@@ -35,7 +35,35 @@ The JS script that implements the block support in the WordPress Block Editor is
 
 Please note that front-end styles and scripts will only be loaded if you have specified this in the main plugin/theme using the `should_load_css` and `should_load_js` methods. If you need additional styles and scripts, then you need to override the `blocks_enqueue_more` method. The first argument to this method is `$is_frontend`, which will allow you to detect in which environment you are loading additional scripts/styles.
 
-If your block is present on the front-end page, then its main script and style will be loaded automatically (it depends on whether this block is in the `frontend_blocks` list and on the values ​​returned by the overridden methods `should_load_css` and `should_load_js`). If, in addition to the main scripts, you need to load additional scripts/styles on the front-end (for example, Google reCAPTCHA), then this is achieved by overriding the `blocks_enqueue_more` method. Unlike the Block Editor, for the front-end this method will be called with three arguments: `$is_frontend`,`$block_name` and `$attributes`. The second and third arguments will help you decide whether to load additional scripts if their presence is associated with some attributes of your block.
+If your block is present on the front-end page, then its main script and style will be loaded automatically (it depends on whether this block is in the `frontend_blocks` list and on the values ​​returned by the overridden methods `should_load_css` and `should_load_js`).
+
+If, in addition to the main scripts, you need to load additional scripts/styles on the front-end (for example, Google reCAPTCHA), then this is achieved by overriding the `blocks_enqueue_more` method. Unlike the Block Editor, for the front-end this method will be called with three arguments: `$is_frontend`,`$block_name` and `$attributes`. The second and third arguments will help you decide whether to load additional scripts if their presence is associated with some attributes of your block. On the page there may be several blocks, so `$attributes` is an array of attributes for all blocks on the page.
+
+&#x2757; And don't forget to add the block to the `frontend_blocks` list otherwise the `blocks_enqueue_more` method will not be called for your block.
+
+```php
+// enqueue Google reCaptcha script if block 'my/form' with needed attributes found on page
+public function blocks_enqueue_more($is_frontend, $block_name, $attributes) {
+    if($is_frontend && $block_name === 'my/form') {
+        // '$attributes' is an array of attributes for all blocks on the page
+        foreach($attributes as $block_attr) {
+            $recaptcha_enabled = $block_attr['useRecaptcha'] ?? false;
+			if($recaptcha_enabled) {
+                $absolute_path = 'https://www.google.com/recaptcha/api.js?hl=' . get_locale();
+                $this->enqueue_script($absolute_path, [
+                    'handle'        => $this->prefix_it('recaptcha2'),
+                    'bottom'        => false,
+                    'absolute'		=> true,
+                    'async'         => true,
+                    'defer'         => true,
+                ]);
+                // we should enqueue reCaptcha only once, therefore, we interrupt the loop
+				break;
+			}
+		}
+    }
+}
+```
 
 Please note that not all the attributes of your block will be included in the argument of this method, but only those for which the `source` has not been defined in their description (that is, only those attributes that remained inside the special comments for the block description).
 
