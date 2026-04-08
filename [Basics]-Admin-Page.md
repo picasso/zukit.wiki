@@ -25,4 +25,6 @@ By default, a panel is displayed in the sidebar on the plugin/theme Settings Pag
 ### Miscellaneous
 
 Class `'zukit-settings'` will be automatically added to the body on the plugin/theme settings page. This will allow you to create more specific CSS rules.
+
+### Temporary image
 ![kristina2](https://github.com/user-attachments/assets/bca1c6de-5557-44e0-b75f-4862288e0aa0)
